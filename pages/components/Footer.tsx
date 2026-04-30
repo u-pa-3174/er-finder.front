@@ -14,7 +14,7 @@ const Footer = () => {
             background-color: #f5f5f5;
             padding: 20px;
             text-align: center;
-            margin-top: 40px;
+            
           }
   
           .footer-inner {

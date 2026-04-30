@@ -1,14 +1,21 @@
 import Link from 'next/link';
+import { LuMapPinned } from "react-icons/lu";
+import { FaPhone } from "react-icons/fa6";
+import { LuMessageSquareText } from "react-icons/lu";
+import { FaStar } from "react-icons/fa";
+import { FaAmbulance } from "react-icons/fa";
+import Image from "next/image";
 
 interface Hospital {
   id: number;
-  image1: string;
+  image_url: string | null;
   name: string;
   address: string;
   region: string;
   phone_number: string;
   is_favorited: boolean;
   emergency_transport: boolean;
+  message: string;
   hospital_id: number;
 }
 
@@ -17,56 +24,201 @@ interface Props {
   isLoggedIn: boolean;
   updateFavorites: (id: number, isFavorited: boolean) => void;
   selectedRegion: string;
+
+  page: number;
+  totalPages: number;
+  setPage: (page: number) => void;
 }
 
-const HospitalList: React.FC<Props> = ({ hospitals, isLoggedIn, updateFavorites, selectedRegion }) => {
-  const title = selectedRegion ? `${selectedRegion}の救急病院` : '福島県の救急病院';
+const HospitalList: React.FC<Props> = ({
+  hospitals,
+  isLoggedIn,
+  updateFavorites,
+  selectedRegion,
+  page,
+  totalPages,
+  setPage
+}) => {
+
+  // ページ番号生成
+  const getPageNumbers = () => {
+    const delta = 2;
+    const pages: (number | string)[] = [];
+
+    pages.push(1);
+
+    if (page - delta > 2) {
+      pages.push("...");
+    }
+
+    for (
+      let i = Math.max(2, page - delta);
+      i <= Math.min(totalPages - 1, page + delta);
+      i++
+    ) {
+      pages.push(i);
+    }
+
+    if (page + delta < totalPages - 1) {
+      pages.push("...");
+    }
+
+    if (totalPages > 1) {
+      pages.push(totalPages);
+    }
+
+    return pages;
+  };
 
   return (
     <div className="hospital-box">
-      <h2 className="hospital-title">{title}</h2>
-      <p className="hospital-count">{hospitals.length}件</p>
+      <div className="title-content">
+        <h1 className="list-title">
+          <span className="region-text">
+            {selectedRegion || '福島県'}
+          </span>
+          の救急病院
+        </h1>
+        <p className="list-count">{hospitals.length}件を表示</p>
+      </div>
+
       <hr className="divider" />
 
       <ul>
         {hospitals.map((hospital) => (
-          <li key={hospital.id} className="hospital-line">
-            <Link href={`/${hospital.hospital_id}/edit`}>
-              <h3>{hospital.name}</h3>
-            </Link>
-            <div className="hospital-info-box">
-              <img src={hospital.image1} alt={`${hospital.name}の画像`} className="hospital-image" />
+          <li key={hospital.id} className="hospital-item">
+
+            <div className="hospital-header">
+              <h3>
+                <Link href={`/${hospital.hospital_id}/edit`}>
+                  {hospital.name}
+                </Link>
+              </h3>
+
+              {isLoggedIn && (
+                <button
+                  onClick={() => updateFavorites(hospital.id, hospital.is_favorited)}
+                  className="favorite-btn"
+                >
+                  <FaStar
+                    className="star"
+                    color={hospital.is_favorited ? "#f5a623" : "#ccc"}
+                  />
+                </button>
+              )}
+            </div>
+
+            <div
+              className={`hospital-info-group ${
+                !hospital.image_url ? "no-image" : ""
+              }`}
+            >
+              {hospital.image_url && (
+                <Image
+                  src={hospital.image_url}
+                  alt={`${hospital.name}の画像`}
+                  width={227}
+                  height={170}
+                  className="hospital-image"
+                />
+              )}
+
               <div className="hospital-details">
-                <p>{hospital.region}</p>
-                <p>{hospital.address}</p>
-                <p>{hospital.phone_number}</p>
-                <p>緊急搬送の可否: {hospital.emergency_transport ? '可' : '不可'}</p>
-                {isLoggedIn && (
-                  <button onClick={() => updateFavorites(hospital.id, hospital.is_favorited)}>
-                    {hospital.is_favorited ? '★' : '☆'}
-                  </button>
-                )}
+                <p className="info">
+                  <LuMapPinned className="icon" size={20} color="#484a4bab" />
+                  <span>住所:</span> {hospital.address}
+                </p>
+
+                <p className="info">
+                  <FaPhone className="phone-icon" 
+                  size={17} 
+                  color="#717374" 
+                  style={{ marginTop: "3px", marginLeft: "3px", flexShrink: 0 }}
+                  />
+                  <span>電話番号:</span>{hospital.phone_number}
+                </p>
+
+                <p className="info">
+                  <FaAmbulance className="icon" size={22} color="#717374"/>
+                  <span>緊急搬送の可否:</span> {hospital.emergency_transport ? '可' : '不可'}
+                </p>
+
+                <p className="info">
+                  <LuMessageSquareText className="message-icon" 
+                  size={22}
+                  color="#717374"
+                  style={{ marginTop: "4px",  flexShrink: 0 }}
+                  />
+                    病院からのメッセージ
+                    <br />
+                    {hospital.message}
+                </p>
               </div>
             </div>
+
+            <hr className="border" />
           </li>
         ))}
       </ul>
 
+      {/* ページネーション */}
+      <div className="pagination">
+
+        <button
+          onClick={() => setPage(page - 1)}
+          disabled={page === 1}
+        >
+          前へ
+        </button>
+
+        {getPageNumbers().map((p, i) =>
+          p === "..." ? (
+            <span key={i} className="dots">...</span>
+          ) : (
+            <button
+              key={p}
+              onClick={() => setPage(Number(p))}
+              className={page === p ? "active" : ""}
+            >
+              {p}
+            </button>
+          )
+        )}
+
+        <button
+          onClick={() => setPage(page + 1)}
+          disabled={page === totalPages}
+        >
+          次へ
+        </button>
+
+      </div>
+
       <style jsx>{`
         .hospital-box {
           border: 2px solid #ccc;
-          margin-left: 34px;
-          padding: 20px;
-          background-color: #fafafa;
-          width: 100%;
+          flex: 1;
+          background-color: #ffffff;
         }
 
-        .hospital-title {
-          font-size: 20px;
-          margin-bottom: 16px;
+        .title-content {
+          margin-left: 20px;
+          margin-top: 20px;
         }
 
-        .hospital-count {
+        .list-title {
+          font-size: 26px;
+          font-weight: 400;
+        }
+
+        .region-text {
+          color: #2c7be5;
+          font-weight: 500;
+          margin-right: 4px;
+        }
+
+        .list-count {
+          margin-top: 40px;
           margin-bottom: 24px;
           font-size: 16px;
           color: #666;
@@ -74,8 +226,8 @@ const HospitalList: React.FC<Props> = ({ hospitals, isLoggedIn, updateFavorites,
 
         .divider {
           border: none;
-          border-top: 4px solid #2c7be5;
-          margin: 16px 0;
+          border-top: 4px solid #2ca1e5;
+          margin: 16px 20px;
         }
 
         ul {
@@ -84,26 +236,32 @@ const HospitalList: React.FC<Props> = ({ hospitals, isLoggedIn, updateFavorites,
           margin: 0;
         }
 
-        .hospital-line {
+        .hospital-item {
+          margin-left: 20px;
+          margin-right: 20px;
           margin-bottom: 20px;
           padding-bottom: 12px;
-          border-bottom: 1px solid #2c7be5;
         }
 
-        .hospital-line:last-child {
-          border-bottom: none;
-        }
-
-        .hospital-info-box {
+        .hospital-header {
           display: flex;
-          gap: 16px;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .hospital-info-group {
+          display: flex;
+          gap: 30px;
           align-items: flex-start;
           margin-top: 8px;
         }
 
+        .hospital-info-group.no-image {
+          display: block;
+          margin-left: 30px;
+        }
+
         .hospital-image {
-          width: 6cm;
-          height: 4.5cm;
           object-fit: cover;
           border: 1px solid #ccc;
         }
@@ -115,14 +273,82 @@ const HospitalList: React.FC<Props> = ({ hospitals, isLoggedIn, updateFavorites,
         }
 
         p {
+          font-size: 15px;
+          font-weight: 350;
           margin: 4px 0;
         }
 
-        button {
-          margin-top: 6px;
-          padding: 4px 8px;
-          font-size: 14px;
+        .info {
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+          font-weight: 400;
+        }
+
+        .span {
+          margin-right: 5px;
+        }
+
+        .icon {
+          margin-top: 5px;
+          flex-shrink: 0;
+        }
+        
+        .phone-icon {
+          margin-top: 4px;
+          margin-left: 3px;
+          flex-shrink: 0;
+        }
+
+        .border {
+          border: none;
+          border-top: 1px solid #d5d7d8b7;
+          margin-top: 25px;
+        }
+
+        .favorite-btn {
+          all: unset;
           cursor: pointer;
+          display: inline-block;
+        }
+
+        .star {
+          font-size: 100px;
+          transition: transform 0.2s ease;
+        }
+
+        .star:hover {
+          transform: scale(1.2);
+        }
+
+        /* ページネーション */
+        .pagination {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 6px;
+          margin: 20px 0 30px 0;
+        }
+
+        .pagination button {
+          padding: 6px 12px;
+          border: 1px solid #ccc;
+          background: white;
+          cursor: pointer;
+        }
+
+        .pagination button:hover {
+          background: #978f8faf;
+        }
+
+        .pagination button.active {
+          background: #2c7be5;
+          color: white;
+          font-weight: bold;
+        }
+
+        .dots {
+          padding: 0 6px;
         }
       `}</style>
     </div>

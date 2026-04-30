@@ -1,11 +1,19 @@
 import React from "react";
-import { FaRegComment } from "react-icons/fa6";
+import Image from "next/image";
+import { useAuth } from "../context/AuthContext";
+
+interface Notification {
+  id: number;
+  message: string;
+  created_at: string;
+}
 
 interface Props {
   searchText: string;
   setSearchText: (text: string) => void;
   selectedRegion: string;
   setSelectedRegion: (region: string) => void;
+  notifications: Notification[];
 }
 
 const SideBox: React.FC<Props> = ({
@@ -13,129 +21,258 @@ const SideBox: React.FC<Props> = ({
   setSearchText,
   selectedRegion,
   setSelectedRegion,
+  notifications,
 }) => {
+
+  const { isLoggedIn, isGeneralUser } = useAuth();
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleString("ja-JP", {
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
+
   return (
     <aside className="side-box">
-      <div className="info-section">
-        <h3 className ="info-text1">
-        [ 救急隊員の方へ ]
-        </h3>
-        <p>新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。</p>
-        <h3 className ="info-text2">
-        [ 病院関係者の方へ ]
-        </h3>
-        <p>受け入れ情報の掲載を希望される病院様はこちら</p>
-      </div>
+
+      {!isLoggedIn && (
+        <>
+          <div className="info-section">
+            <div className="image">
+              <Image
+                src="/救急隊員の方へ.png"
+                alt="er-finder ロゴ"
+                width={170}
+                height={110}
+                priority
+                style={{ display: 'block', margin: '0 auto' }}
+              />
+            </div>
+            <p className="info-text">
+              新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
+            </p>
+          </div>
+
+          <hr className="divider" />
+
+          <div className="info-section">
+            <div className="image">
+              <Image
+                src="/病院関係者の方へ.png"
+                alt="er-finder ロゴ"
+                width={170}
+                height={110}
+                priority
+                style={{ display: 'block', margin: '0 auto' }}
+              />
+            </div>
+            <p className="info-text">
+              受け入れ情報の掲載を希望される病院様はこちら
+            </p>
+          </div>
+
+          <hr className="divider" />
+        </>
+      )}
+
       <div className="icon-title-wrapper">
-        <FaRegComment size={80} color="#00aaff" style={{ strokeWidth: 0.5 }} />
-        <h3 className="title-text">病院を探す</h3>
+        <Image
+          src="/病院を探す.png"
+          alt="er-finder ロゴ"
+          width={160}
+          height={110}
+          priority
+          style={{ display: 'block', margin: '0 auto' }}
+        />
       </div>
 
-      <div className="divider-section">
-        <div className="dashed-line" />
+      <div className="search-frame">
         <h3 className="search-title">フリーワードで探す</h3>
-        <div className="search-wrapper">
-          <input
-            type="text"
-            className="search-bar"
-            placeholder="病院名で検索"
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-          />
-        </div>
-        <div className="dashed-line" />
+        <input
+          type="text"
+          className="search-bar"
+          placeholder="病院名で検索"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+        />
       </div>
-      
-      <h3 className="search-title">地域から探す</h3>
-      <select
-        value={selectedRegion}
-        onChange={(e) => setSelectedRegion(e.target.value)}
-        className="select-box"
-      >
-        <option value="">すべての地域</option>
-        <option value="福島市">福島市</option>
-        <option value="郡山市">郡山市</option>
-        <option value="会津若松市">会津若松市</option>
-      </select>
 
-    <style jsx>{`
-       .side-box {
-  width: 270px;
-  background: #f5f5f5;
-  border: 1px solid #ccc;
-  padding: 16px;
-}
-  
-        .icon-title-wrapper {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          width: 100%;
-          margin-bottom: 16px;
+      <div className="search-frame">
+        <h3 className="search-title">地域から探す</h3>
+        <select
+          value={selectedRegion}
+          onChange={(e) => setSelectedRegion(e.target.value)}
+          className="select-box"
+        >
+          <option value="">福島県全域</option>
+          <option value="福島市">福島市</option>
+          <option value="郡山市">郡山市</option>
+          <option value="会津若松市">会津若松市</option>
+        </select>
+      </div>
+
+      <div className="search-frame clear-frame">
+        <p
+          className="clear-text"
+          onClick={() => {
+            setSearchText("");
+            setSelectedRegion("");
+          }}
+        >
+          すべてをクリア
+        </p>
+      </div>
+
+      {isGeneralUser && (
+        <div className="notification-box">
+          <h3 className="notification-title">🔔 通知</h3>
+
+          {notifications.length === 0 ? (
+            <p className="no-notification">通知はありません</p>
+          ) : (
+            notifications.map((n) => (
+              <div key={n.id} className="notification-item">
+                <span className="notification-time">
+                  {formatDate(n.created_at)}
+                </span>
+                <span className="notification-message">
+                  {n.message}
+                </span>
+              </div>
+            ))
+          )}
+        </div>
+      )}
+
+      <style jsx>{`
+        .side-box {
+          width: 340px;
+          background-color: #ffffff;
+          border: 1px solid #ccc;
+          height: fit-content;
         }
 
-        .title-text {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          margin: 0;
-          color: #000;
-          font-weight: bold;
-          font-size: 14px;
-          pointer-events: none;
-          user-select: none;
-          white-space: nowrap;
+        .info-section {
           text-align: center;
         }
 
-        .divider-section {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 10px;
-          margin-bottom: 16px;
+        .image {
+          margin-top: 16px;
         }
 
-        .dashed-line {
-          width: 100%;
-          border-top: 1px dashed #ccc;
+        .info-text {
+          font-size: 13px;
+          line-height: 1.6;
+          margin: 13px 10px;
+          color: #666;
+        }
+
+        .divider {
+          border: none;
+          border-top: 1px solid #2c7be5;
+          margin: 0;
+        }
+
+        .icon-title-wrapper {
+          text-align: center;
+          padding: 12px 0 12px 0;
+          border-bottom: 1px dashed #ccc;
+          line-height: 0;
+        }
+
+        .search-frame {
+          padding: 20px 25px;
+          border-bottom: 1px dashed #ccc;
+        }
+
+        .clear-frame {
+          border-bottom: none;
         }
 
         .search-title {
-          
-          margin: 0px 140px 0px 0px;
-          color: #000;
+          color: #7a7878;
           font-weight: bold;
           font-size: 14px;
-          pointer-events: none;
-          user-select: none;
-          white-space: nowrap;
-          
-        }
-
-        .search-wrapper {
-          display: flex;
-          justify-content: center;
-          width: 100%;
+          margin-bottom: 8px;
         }
 
         .search-bar {
           width: 100%;
           padding: 6px;
           font-size: 14px;
+          box-sizing: border-box;
         }
 
         .select-box {
-         margin-top: 5px;
-          width: 160px;
+          width: 100%;
           padding: 6px;
           font-size: 14px;
+          box-sizing: border-box;
         }
-     `}</style>
+
+        .clear-text {
+          font-size: 13px;
+          color: #2c7be5;
+          text-align: center;
+          cursor: pointer;
+          margin: 0;
+        }
+
+        .clear-text:hover {
+          text-decoration: underline;
+        }
+
+        .notification-box {
+          margin: 16px 12px;
+          border-radius: 8px;
+          overflow: hidden;
+          border: 1px solid #e0eeff;
+          background-color: #f5f9ff;
+        }
+
+        .notification-title {
+          font-size: 13px;
+          font-weight: bold;
+          color: #fff;
+          background-color: #2c7be5;
+          padding: 8px 12px;
+          margin: 0;
+        }
+
+        .notification-item {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          font-size: 13px;
+          padding: 10px 12px;
+          border-bottom: 1px solid #e0eeff;
+        }
+
+        .notification-item:last-child {
+          border-bottom: none;
+        }
+
+        .notification-time {
+          color: #999;
+          font-size: 11px;
+        }
+
+        .notification-message {
+          color: #333;
+          line-height: 1.5;
+        }
+
+        .no-notification {
+          font-size: 13px;
+          color: #999;
+          text-align: center;
+          padding: 16px 0;
+        }
+      `}</style>
     </aside>
   );
 };

@@ -1,6 +1,6 @@
 /* 例: styles/globals.css または app/globals.css に追加 */
-html, body {
-    margin: 0;
-    padding: 0;
-  }
-  
+html, body, h1, h2, h3, li, p {
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans JP", sans-serif;
+}

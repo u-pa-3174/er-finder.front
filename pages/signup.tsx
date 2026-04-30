@@ -1,131 +1,241 @@
 import React, { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/router";
-import axios from "axios";
 import Cookies from "js-cookie";
+import { signUpApi } from "./lib/api";
 
 const SignUp = () => {
   const router = useRouter();
-  const [isError, setIsError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSignUpSubmit = async (event) => {
+  const [errors, setErrors] = useState<{
+    name?: string;
+    email?: string;
+    password?: string;
+  }>({});
+
+  const handleSignUpSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setErrors({});
+    setLoading(true);
+
     const formData = new FormData(event.currentTarget);
+    const password = formData.get("password") as string;
+    const email = formData.get("email") as string;
 
-    const email = formData.get("email");
-    const password = formData.get("password");
-    const passwordConfirmation = formData.get("password_confirmation");
+    // =====================
+    // フロントバリデーション
+    // =====================
+    const frontErrors: {
+      name?: string;
+      email?: string;
+      password?: string;
+    } = {};
 
-    // パスワード一致チェック
-    if (password !== passwordConfirmation) {
-      setIsError(true);
-      setErrorMessage("パスワードが一致しません");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      frontErrors.email = "正しいメールアドレスを入力してください";
+    }
+
+    if (password.length < 6) {
+      frontErrors.password = "6文字以上で入力してください";
+    } else if (!/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) {
+      frontErrors.password = "英字と数字を両方含めてください";
+    }
+
+    if (Object.keys(frontErrors).length > 0) {
+      setErrors(frontErrors);
+      setLoading(false);
       return;
     }
 
     try {
-      const response = await axios.post("http://localhost:3000/api/v1/auth", {
-        email,
-        password,
-        password_confirmation: passwordConfirmation, // backendがDeviseTokenAuthの場合必須
+      const response = await signUpApi({
+        name: formData.get("name") as string,
+        email: email,
+        password: password,
       });
 
-      // Cookieにトークンをセット
       Cookies.set("uid", response.headers["uid"]);
       Cookies.set("client", response.headers["client"]);
       Cookies.set("access-token", response.headers["access-token"]);
 
-      router.push("/home");
-    } catch (error) {
-      // Cookieからトークンを削除
+      router.push("/hospitals");
+    } catch (error: any) {
       Cookies.remove("uid");
       Cookies.remove("client");
       Cookies.remove("access-token");
 
-      setIsError(true);
-      setErrorMessage(error.response?.data?.errors[0] || "サインアップエラーが発生しました");
+      const rawErrors = error.response?.data?.errors;
+
+      const fieldErrors: {
+        name?: string;
+        email?: string;
+        password?: string;
+      } = {};
+
+      if (rawErrors) {
+        if (rawErrors.name) fieldErrors.name = rawErrors.name[0];
+        if (rawErrors.email) fieldErrors.email = rawErrors.email[0];
+        if (rawErrors.password) fieldErrors.password = rawErrors.password[0];
+      }
+
+      setErrors(fieldErrors);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h1>サインアップ</h1>
-      <form onSubmit={handleSignUpSubmit}>
-        <div>
-          <label htmlFor="email">メールアドレス</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            autoComplete="email"
-            required
+    <div className="container">
+      <div className="login-box">
+        <div className="logo">
+          <Image
+            src="/ロゴ.jpg"
+            alt="er-finder ロゴ"
+            width={170}
+            height={40}
           />
         </div>
-        <div>
-          <label htmlFor="password">パスワード</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            autoComplete="new-password"
-            required
-          />
-        </div>
-        <div>
-          <label htmlFor="password_confirmation">パスワード（確認）</label>
-          <input
-            type="password"
-            id="password_confirmation"
-            name="password_confirmation"
-            autoComplete="new-password"
-            required
-          />
-        </div>
-        <button type="submit">サインアップ</button>
-      </form>
 
-      {isError && (
-        <div className="error-message">
-          {errorMessage}
-        </div>
-      )}
+        <h1>サインアップ</h1>
+
+        <form onSubmit={handleSignUpSubmit}>
+          <div className="input-group">
+            <label>名前</label>
+            <input type="text" name="name" required />
+            {errors.name && <p className="error">{errors.name}</p>}
+          </div>
+
+          <div className="input-group">
+            <label>メールアドレス</label>
+            <input type="email" name="email" required />
+            {errors.email && <p className="error">{errors.email}</p>}
+          </div>
+
+          <div className="input-group">
+            <label>パスワード</label>
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              required
+              minLength={6}
+            />
+            <p className="hint">※6文字以上・英字と数字を含めて入力してください</p>
+
+            <label className="show-password">
+              <input
+                type="checkbox"
+                checked={showPassword}
+                onChange={() => setShowPassword(!showPassword)}
+              />
+              パスワードを表示
+            </label>
+
+            {errors.password && <p className="error">{errors.password}</p>}
+          </div>
+
+          <button type="submit" disabled={loading}>
+            {loading ? "登録中…" : "登録する"}
+          </button>
+        </form>
+      </div>
 
       <style jsx>{`
-        div {
-          max-width: 400px;
-          margin: 0 auto;
-          padding: 20px;
-          border: 1px solid #ccc;
-          border-radius: 4px;
+        .container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          background-color: #f6f6f6;
         }
-        h1 {
+
+        .login-box {
+          background: #fff;
+          width: 100%;
+          max-width: 650px;
+          padding: 48px 40px;
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+          border-top: 4px solid #00c372;
+        }
+
+        .logo {
           text-align: center;
+          margin-bottom: 20px;
         }
+
+        h1 {
+          margin-bottom: 30px;
+        }
+
+        .input-group {
+          margin-bottom: 20px;
+          display: flex;
+          flex-direction: column;
+        }
+
         label {
-          display: block;
+          font-size: 14px;
+          color: #333;
           margin-bottom: 6px;
         }
+
         input {
-          width: 100%;
-          padding: 8px;
-          margin-bottom: 12px;
+          padding: 12px 10px;
           border: 1px solid #ccc;
           border-radius: 4px;
+          font-size: 15px;
+          background-color: #fafafa;
         }
+
+        input:focus {
+          border-color: #00c368;
+          background-color: #fff;
+          box-shadow: 0 0 0 2px rgba(0, 195, 104, 0.15);
+          outline: none;
+        }
+
+        .show-password {
+          margin-top: 8px;
+          font-size: 13px;
+          color: #555;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+
         button {
-          display: block;
           width: 100%;
-          padding: 10px;
-          background-color: #007bff;
-          color: #fff;
+          padding: 12px;
+          background: #27dd5a;
+          color: white;
           border: none;
           border-radius: 4px;
+          font-size: 15px;
           cursor: pointer;
+          font-weight: 500;
+          margin-top: 20px;
         }
-        .error-message {
-          color: red;
-          text-align: center;
-          margin-top: 10px;
+
+        button:hover {
+          background-color: #04770e;
+        }
+
+        button:disabled {
+          background-color: #aaa;
+          cursor: not-allowed;
+        }
+
+        .error {
+          color: #c3002f;
+          font-size: 13px;
+          margin-top: 5px;
+        }
+
+        .hint {
+          font-size: 12px;
+          color: #666;
+          margin-top: 4px;
         }
       `}</style>
     </div>

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import axios from 'axios';
 import Cookies from 'js-cookie';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import SideBox from './components/SideBox';
 import HospitalList from './components/HospitalList';
+import { useAuth } from './context/AuthContext';
 
 interface Hospital {
   id: number;
@@ -19,6 +20,7 @@ const Home: React.FC = () => {
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
   const [searchText, setSearchText] = useState('');
   const [selectedRegion, setSelectedRegion] = useState('');
+  const { isLoggedIn, isGeneralUser } = useAuth();
 
   const authHeaders = {
     'Content-Type': 'application/json',
@@ -27,12 +29,7 @@ const Home: React.FC = () => {
     uid: Cookies.get('uid') || '',
   };
 
-  const isLoggedIn =
-    authHeaders['access-token'] &&
-    authHeaders['client'] &&
-    authHeaders['uid'];
-
-  const fetchHospitals = async () => {
+  const fetchHospitals = useCallback(async () => {
     try {
       const response = await axios.get<Hospital[]>(
         'http://localhost:3000/api/v1/hospitals',
@@ -42,7 +39,7 @@ const Home: React.FC = () => {
     } catch (error) {
       console.error('Error fetching hospitals:', error);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchHospitals();
@@ -65,7 +62,6 @@ const Home: React.FC = () => {
           { headers: authHeaders }
         );
       }
-
       setHospitals((prev) =>
         prev.map((h) =>
           h.id === hospitalId
@@ -87,40 +83,29 @@ const Home: React.FC = () => {
 
   return (
     <>
-      <Header />
+      <Header onRefresh={fetchHospitals} />
 
       <main className="page">
         <div className="content">
           <HospitalList
             hospitals={filteredHospitals}
-            isLoggedIn={!!isLoggedIn}
+            isLoggedIn={isLoggedIn}
             updateFavorites={updateFavorites}
           />
-
           <SideBox
             searchText={searchText}
             setSearchText={setSearchText}
             selectedRegion={selectedRegion}
             setSelectedRegion={setSelectedRegion}
+            isGeneralUser={isGeneralUser}
+            onRefresh={fetchHospitals}
           />
         </div>
       </main>
 
       <Footer />
 
-      <style jsx>{`
-        .page {
-          margin-top: 1.5cm;
-        }
-
-        .content {
-          display: flex;              /* 横並び */
-          align-items: flex-start;    /* 上揃え */
-          gap: 20px;                  /* 間隔 */
-          margin-left: 2.5cm;
-          margin-right: 2.5cm;
-        }
-      `}</style>
+      
     </>
   );
 };

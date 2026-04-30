@@ -39,7 +39,7 @@ const Home: React.FC = () => {
 
   const updateFavorites = async (hospitalId: number, isCurrentlyFavorited: boolean) => {
     try {
-      if (isCurrentlyFavorited) {
+       if (isCurrentlyFavorited){
         await axios.delete(`http://localhost:3000/api/v1/hospitals/${hospitalId}/favorites`, {
           headers: authHeaders,
         });

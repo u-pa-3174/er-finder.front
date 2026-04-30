@@ -1,0 +1,174 @@
+import axios from 'axios';
+import Cookies from 'js-cookie';
+
+// ==============================
+// axiosインスタンス
+// ==============================
+const api = axios.create({
+  baseURL: 'http://localhost:3000/api/v1',
+});
+
+// ==============================
+// 外部からlogout関数を登録する口
+// ==============================
+let logoutHandler: (() => void) | null = null;
+export const setLogoutHandler = (fn: () => void) => {
+  logoutHandler = fn;
+};
+
+// ==============================
+// リクエスト時に認証ヘッダー付与
+// ==============================
+api.interceptors.request.use((config) => {
+  config.headers = {
+    ...config.headers,
+    'access-token': Cookies.get('access-token') || '',
+    client: Cookies.get('client') || '',
+    uid: Cookies.get('uid') || '',
+  };
+  return config;
+});
+
+// ==============================
+// レスポンスインターセプター
+// ==============================
+api.interceptors.response.use(
+  (response) => {
+    const accessToken = response.headers['access-token'];
+    const client = response.headers['client'];
+    const uid = response.headers['uid'];
+
+    if (accessToken && client && uid) {
+      Cookies.set('access-token', accessToken);
+      Cookies.set('client', client);
+      Cookies.set('uid', uid);
+    }
+
+    return response;
+  },
+  (error) => {
+    if (error.response?.status === 401) {
+      Cookies.remove('access-token');
+      Cookies.remove('client');
+      Cookies.remove('uid');
+      if (logoutHandler) {
+        logoutHandler();
+      } else {
+        window.location.href = '/sign_in';
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
+// ==============================
+// 型定義
+// ==============================
+export interface Hospital {
+  id: number;
+  name: string;
+  address: string;
+  region: string;
+  is_favorited: boolean;
+  emergency_transport: boolean;
+}
+
+export interface Notification {
+  id: number;
+  message: string;
+  created_at: string;
+}
+
+export interface SignUpParams {
+  name: string;
+  email: string;
+  password: string;
+  hospital_id: number;
+}
+
+export interface SignInParams {
+  email: string;
+  password: string;
+}
+
+// ==============================
+// ページネーション用型
+// ==============================
+export interface FetchHospitalsParams {
+  page: number;
+  name?: string;
+  region?: string;
+}
+
+export interface HospitalsResponse {
+  hospitals: Hospital[];
+  total_pages: number;
+  current_page: number;
+}
+
+// ==============================
+// 認証API
+// ==============================
+export const signUpApi = async (data: SignUpParams) => {
+  return await api.post('/auth', data);
+};
+
+export const signInApi = async (data: SignInParams) => {
+  return await api.post('/auth/sign_in', data);
+};
+
+export const signOutApi = async () => {
+  return await api.delete('/auth/sign_out');
+};
+
+// ==============================
+// 病院API
+// ==============================
+export const fetchHospitalsApi = async (
+  params: FetchHospitalsParams
+): Promise<HospitalsResponse> => {
+  const res = await api.get('/hospitals', {
+    params: {
+      page: params.page,
+      name: params.name,
+      region: params.region,
+    },
+  });
+
+  return res.data;
+};
+
+// ==============================
+// 通知API
+// ==============================
+export const fetchNotificationsApi = async (): Promise<Notification[]> => {
+  const res = await api.get('/notifications');
+  return res.data;
+};
+
+// ==============================
+// お気に入りAPI
+// ==============================
+export const toggleFavoriteApi = async (
+  hospitalId: number,
+  isFavorited: boolean
+): Promise<void> => {
+  if (isFavorited) {
+    await api.delete(`/hospitals/${hospitalId}/favorites`);
+  } else {
+    await api.post(`/hospitals/${hospitalId}/favorites`);
+  }
+};
+
+// ==============================
+// お気に入り一覧取得API（追加）
+// ==============================
+export const fetchFavoritesApi = async (): Promise<Hospital[]> => {
+  const res = await api.get('/favorites');
+  return res.data.hospitals;
+};
+
+// ==============================
+// export
+// ==============================
+export default api;

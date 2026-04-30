@@ -11,28 +11,35 @@ interface Hospital {
 
 const EditHospitalPage = () => {
   const router = useRouter();
-  const { name } = router.query; // ★ id → name に変更
-  const [hospital, setHospital] = useState<Hospital | {}>({});
+  const { id } = router.query; // ★ idを取得
+  const [hospital, setHospital] = useState<Hospital | null>(null);
 
   useEffect(() => {
-    if (name) {
-      // 編集する病院の情報を取得する処理
-      fetch(`http://localhost:3000/api/v1/hospitals/by_name/${name}`) // ★ APIをnameで取得できるようにする
+    if (id) {
+      fetch(`http://localhost:3000/api/v1/hospitals/${id}`)
         .then(response => response.json())
         .then(data => setHospital(data));
     }
-  }, [name]);
+  }, [id]);
 
   const handleEmergencyTransportToggle = () => {
-    const updatedHospital = { ...hospital, emergency_transport: !hospital.emergency_transport };
+    if (!hospital) return;
+
+    const updatedHospital = {
+      ...hospital,
+      emergency_transport: !hospital.emergency_transport
+    };
+
     setHospital(updatedHospital);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!hospital) return;
+
     try {
       const response = await fetch(
-        `http://localhost:3000/api/v1/hospitals/by_name/${name}`, // ★ PATCHもnameで
+        `http://localhost:3000/api/v1/hospitals/${id}`,
         {
           method: 'PATCH',
           headers: {
@@ -41,6 +48,7 @@ const EditHospitalPage = () => {
           body: JSON.stringify(hospital),
         }
       );
+
       if (response.ok) {
         router.push('/home3');
       } else {
@@ -51,24 +59,31 @@ const EditHospitalPage = () => {
     }
   };
 
+  if (!hospital) return <p>Loading...</p>;
+
   return (
     <div>
+      
       <h1>病院情報編集</h1>
+
       <form onSubmit={handleSubmit}>
         <label>
           病院名:
-          <input type="text" value={hospital.name || ''} readOnly />
+          <input type="text" value={hospital.name} readOnly />
         </label>
+
         <label>
           住所:
-          <input type="text" value={hospital.address || ''} readOnly />
+          <input type="text" value={hospital.address} readOnly />
         </label>
+
         <label>
           緊急搬送可否:
           <button type="button" onClick={handleEmergencyTransportToggle}>
             {hospital.emergency_transport ? '可能' : '不可能'}
           </button>
         </label>
+
         <button type="submit">更新</button>
       </form>
     </div>

@@ -1,79 +1,55 @@
 import Link from 'next/link';
-import { IoHomeOutline } from 'react-icons/io5';
+import Image from 'next/image';
+import { IoHomeOutline, IoRefreshOutline } from 'react-icons/io5';
 import { IoIosLogIn, IoIosLogOut } from 'react-icons/io';
 import { FaHospitalSymbol } from 'react-icons/fa';
-import { useEffect, useState } from 'react';
-import axios from 'axios';
-import Cookies from 'js-cookie';
+import { useAuth } from '../context/AuthContext';
 
-const Header = () => {
-  const [user, setUser] = useState(null);
+interface Props {
+  onRefresh?: () => void;
+}
 
-  // ユーザー情報の取得
-  useEffect(() => {
-    const fetchUser = async () => {
-      const uid = Cookies.get('uid');
-      const client = Cookies.get('client');
-      const accessToken = Cookies.get('access-token');
+const Header = ({ onRefresh }: Props) => {
+  const { isLoggedIn, currentUser, logout } = useAuth();
 
-      if (uid && client && accessToken) {
-        try {
-          const res = await axios.get('http://localhost:3000/api/v1/login_user', {
-            headers: {
-              'uid': uid,
-              'client': client,
-              'access-token': accessToken,
-            },
-          });
-          setUser(res.data);
-        } catch (e) {
-          setUser(null);
-        }
-      }
-    };
-    fetchUser();
-  }, []);
-
-  const handleLogout = () => {
-    // ログアウト処理を書く（必要に応じて）
-    setUser(null);
-    Cookies.remove('uid');
-    Cookies.remove('client');
-    Cookies.remove('access-token');
-  };
-
-  const isLoggedIn = !!user;
-  const hasHospital = user?.hospital_id;
+  const hasHospital = currentUser?.hospital_id;
 
   return (
     <header className="header">
       <div className="left-section">
-        <div className="logo"><a></a></div>
-        <div className="sub-title">救急搬送情報確認サービス</div>
+        <div className="logo">
+          <Link href="/about">
+            <Image
+              src="/ロゴ.jpg"
+              alt="er-finder ロゴ"
+              width={170}
+              height={40}
+              priority
+            />
+          </Link>
+        </div>
+        <div className="sub-title">イーアール・ファインダー</div>
       </div>
 
-      {/* ▼ ログインしていないときだけ表示 */}
       {!isLoggedIn && (
-        <>
-          <div className="right-section">
-            <p className="info-text">
-              ログインすると、病院のお気に入り登録や、登録した病院の救急搬送受け入れ情報の変更通知を受け取ることができます。
-              <Link href="/signup" className="signup-link">新規登録はこちら</Link>
-            </p>
-          </div>
-          <div className="right-section2">
-            <p className="hospital-info">
-              救急搬送の受け入れ情報を掲載されたい病院様は<a href="#">こちら</a>
-            </p>
-          </div>
-        </>
+        <div className="right-section">
+          <p className="info-text">
+            イーアール・ファインダーは、病院の救急搬送の可否をリアルタイムで確認できるサービスです。
+          </p>
+        </div>
       )}
 
-      {/* ▼ ナビゲーション */}
       <nav className="nav">
-        {/* 自分の病院（hospital_idあり） */}
+        {/* 更新ボタン */}
+        {onRefresh && (
+          <button className="button" onClick={onRefresh}>
+            <IoRefreshOutline style={{ fontSize: '60px', color: 'blue' }} />
+            <span>更新</span>
+          </button>
+        )}
+
         {isLoggedIn && hasHospital && (
-          <Link href={`/hospitals/${user.hospital_id}/edit`}>
+          <Link href={`/hospitals/${currentUser.hospital_id}/edit`}>
             <button className="button">
               <FaHospitalSymbol style={{ fontSize: '60px', color: 'blue' }} />
               <span>自分の病院</span>
@@ -81,9 +57,8 @@ const Header = () => {
           </Link>
         )}
 
-        {/* お気に入り（hospital_idなし） */}
         {isLoggedIn && !hasHospital && (
-          <Link href="/favorites">
+          <Link href="/favorites" style={{ textDecoration: 'none' }}>
             <button className="button">
               <FaHospitalSymbol style={{ fontSize: '60px', color: 'blue' }} />
               <span>お気に入り</span>
@@ -91,31 +66,28 @@ const Header = () => {
           </Link>
         )}
 
-        {/* ホームボタンは常に表示 */}
-        <Link href="/">
+        <Link href="/" style={{ textDecoration: 'none' }}>
           <button className="button">
             <IoHomeOutline style={{ fontSize: '60px', color: 'blue' }} />
             <span>ホーム</span>
           </button>
         </Link>
 
-        {/* ログイン or ログアウトボタン */}
         {!isLoggedIn ? (
-          <Link href="/login">
+          <Link href="/login6">
             <button className="button">
               <IoIosLogIn style={{ fontSize: '60px', color: 'blue' }} />
               <span>ログイン</span>
             </button>
           </Link>
         ) : (
-          <button className="button" onClick={handleLogout}>
+          <button className="button" onClick={logout}>
             <IoIosLogOut style={{ fontSize: '60px', color: 'blue' }} />
             <span>ログアウト</span>
           </button>
         )}
       </nav>
 
-      {/* CSS（そのまま） */}
       <style jsx>{`
         .header {
           display: flex;
@@ -123,75 +95,49 @@ const Header = () => {
           align-items: center;
           height: 90px;
           padding: 0 24px;
-          background-color: #ffffff;
+          background-color: white;
           border-bottom: 1px solid #ddd;
-          border-top: 6px solid #0070f3;
+          border-top: 6px solid #1883e78f;
           position: sticky;
           top: 0;
           z-index: 1000;
         }
-
         .left-section {
           display: flex;
           flex-direction: column;
-          margin-left: 120px;
+          margin-left: 110px;
         }
-
         .logo {
-          font-size: 40px;
-          font-weight: 200px;
-          
+          margin-bottom: 0.5px;
         }
-
         .sub-title {
           font-size: 12px;
-          background-color: #0070f3;
+          text-align: center;
+          background-color: #33a9eea2;
           color: white;
-          margin-left: -8px;
-          padding: 2px 8px;
+          width: 165px;
+          margin-left: 3px;
         }
-
         .right-section {
           flex: 1;
-          margin-right: -130px;
-          margin-left: -130px;
-          max-width: 260px;
+          margin-right: 305px;
+          max-width: 210px;
         }
-
         .info-text {
           font-size: 12px;
           color: #333;
           line-height: 1.4;
         }
-
-        .right-section2 {
-          flex: 1;
-          margin-right: 180px;
-          max-width: 115px;
-        }
-
-        .signup-link {
-          color: #0070f3;
-          text-decoration: underline;
-        }
-
-        .hospital-info {
-          font-size: 12px;
-          color: #333;
-          line-height: 1.4;
-        }
-
         .nav {
           margin-right: 3cm;
           display: flex;
           gap: 3px;
           margin-left: -90px;
         }
-
         .button {
           width: 3cm;
           height: 90px;
-          background-color: #cccccc;
+          background-color: #cac5c5a1;
           color: #333;
           border: none;
           border-radius: 0;
@@ -200,6 +146,10 @@ const Header = () => {
           display: flex;
           flex-direction: column;
           align-items: center;
+        }
+        .button:hover {
+          background-color: #9e979794;
+          cursor: pointer;
         }
       `}</style>
     </header>
