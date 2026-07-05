@@ -1,5 +1,7 @@
-import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import React, { useState } from "react";
+import Image from "next/image";
+import { useRouter } from "next/router";
+import { fetchHospitalApi, updateHospitalApi } from "./lib/api";
 
 interface Hospital {
   id: number;
@@ -7,7 +9,6 @@ interface Hospital {
   address: string;
   phone_number: string;
   message: string;
-  isFavorited: boolean;
   emergency_transport: boolean;
   image_url: string | null;
 }
@@ -19,11 +20,9 @@ const EditHospitalPage = () => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>('');
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (id) {
-      fetch(`http://localhost:3000/api/v1/hospitals/${id}`)
-        .then(response => response.json())
-        .then(data => setHospital(data));
+      fetchHospitalApi(Number(id)).then(data => setHospital(data));
     }
   }, [id]);
 
@@ -49,15 +48,8 @@ const EditHospitalPage = () => {
     }
 
     try {
-      const response = await fetch(
-        `http://localhost:3000/api/v1/hospitals/${id}`,
-        { method: 'PATCH', body: formData }
-      );
-      if (response.ok) {
-        router.push('/home3');
-      } else {
-        console.error('Failed to update hospital');
-      }
+      await updateHospitalApi(Number(id), formData);
+      router.push('/home3');
     } catch (error) {
       console.error('Failed to update hospital:', error);
     }
@@ -74,8 +66,6 @@ const EditHospitalPage = () => {
         <hr className="divider" />
 
         <div className="content">
-
-          {/* 左：画像 */}
           <div className="image-area">
             {currentImage ? (
               <img src={currentImage} alt={hospital.name} className="hospital-image" />
@@ -84,9 +74,7 @@ const EditHospitalPage = () => {
             )}
           </div>
 
-          {/* 右：情報 */}
           <div className="info-area">
-
             <div className="field">
               <span className="field-label">病院名</span>
               <input
@@ -160,7 +148,6 @@ const EditHospitalPage = () => {
               <button className="submit-btn" onClick={handleSubmit}>更新する</button>
               <button className="cancel-btn" type="button" onClick={() => router.push('/home3')}>キャンセル</button>
             </div>
-
           </div>
         </div>
       </div>
@@ -174,7 +161,6 @@ const EditHospitalPage = () => {
           justify-content: center;
           padding: 40px 20px;
         }
-
         .card {
           background: #ffffff;
           border: 1px solid #e2e8f0;
@@ -184,31 +170,26 @@ const EditHospitalPage = () => {
           max-width: 750px;
           box-shadow: 0 2px 12px rgba(26, 86, 219, 0.08);
         }
-
         .page-title {
           font-size: 20px;
           font-weight: 700;
           color: #1a56db;
           margin-bottom: 4px;
         }
-
         .divider {
           border: none;
           border-top: 3px solid #2c7be5;
           margin: 12px 0 24px;
           border-radius: 2px;
         }
-
         .content {
           display: flex;
           gap: 32px;
           align-items: flex-start;
         }
-
         .image-area {
           flex-shrink: 0;
         }
-
         .hospital-image {
           width: 240px;
           height: 180px;
@@ -216,7 +197,6 @@ const EditHospitalPage = () => {
           border-radius: 8px;
           border: 1px solid #e2e8f0;
         }
-
         .no-image {
           width: 240px;
           height: 180px;
@@ -229,26 +209,22 @@ const EditHospitalPage = () => {
           font-size: 13px;
           border: 1px solid #e2e8f0;
         }
-
         .info-area {
           flex: 1;
           display: flex;
           flex-direction: column;
           gap: 16px;
         }
-
         .field {
           display: flex;
           flex-direction: column;
           gap: 4px;
         }
-
         .field-label {
           font-size: 12px;
           font-weight: 600;
           color: #94a3b8;
         }
-
         .field-input {
           font-size: 14px;
           color: #1a1a2e;
@@ -258,11 +234,9 @@ const EditHospitalPage = () => {
           outline: none;
           width: 100%;
         }
-
         .field-input:focus {
           border-color: #1a56db;
         }
-
         .field-textarea {
           font-size: 14px;
           color: #1a1a2e;
@@ -275,16 +249,13 @@ const EditHospitalPage = () => {
           font-family: inherit;
           line-height: 1.6;
         }
-
         .field-textarea:focus {
           border-color: #1a56db;
         }
-
         .toggle-buttons {
           display: flex;
           gap: 8px;
         }
-
         .toggle-btn {
           padding: 6px 20px;
           border-radius: 8px;
@@ -296,19 +267,16 @@ const EditHospitalPage = () => {
           cursor: pointer;
           transition: all 0.15s;
         }
-
         .active-ok {
           background: #e6f7f1;
           color: #1b9e6e;
           border-color: #1b9e6e;
         }
-
         .active-ng {
           background: #fdecea;
           color: #e53935;
           border-color: #e53935;
         }
-
         .upload-btn {
           display: inline-block;
           background: #f1f5f9;
@@ -321,17 +289,14 @@ const EditHospitalPage = () => {
           transition: background 0.15s;
           width: fit-content;
         }
-
         .upload-btn:hover {
           background: #e8f0fe;
         }
-
         .submit-area {
           display: flex;
           gap: 10px;
           margin-top: 8px;
         }
-
         .submit-btn {
           background: #1a56db;
           color: #fff;
@@ -343,11 +308,9 @@ const EditHospitalPage = () => {
           cursor: pointer;
           transition: background 0.15s;
         }
-
         .submit-btn:hover {
           background: #1240a0;
         }
-
         .cancel-btn {
           background: #f1f5f9;
           color: #5a6478;
@@ -358,7 +321,6 @@ const EditHospitalPage = () => {
           cursor: pointer;
           transition: background 0.15s;
         }
-
         .cancel-btn:hover {
           background: #e2e8f0;
         }

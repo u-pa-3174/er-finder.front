@@ -2,14 +2,18 @@ import axios from 'axios';
 import Cookies from 'js-cookie';
 
 // ==============================
-// axiosインスタンス
+// baseURL設定（環境に応じて切り替え）
 // ==============================
+const baseURL = process.env.NODE_ENV === 'production' 
+  ? 'https://er-finder-api.onrender.com/api/v1'
+  : 'http://localhost:3000/api/v1';
+
 const api = axios.create({
-  baseURL: 'http://localhost:3000/api/v1',
+  baseURL,
 });
 
 // ==============================
-// 外部からlogout関数を登録する口
+// logout関数を登録する口
 // ==============================
 let logoutHandler: (() => void) | null = null;
 export const setLogoutHandler = (fn: () => void) => {
@@ -17,7 +21,7 @@ export const setLogoutHandler = (fn: () => void) => {
 };
 
 // ==============================
-// リクエスト時に認証ヘッダー付与
+// リクエストインターセプター
 // ==============================
 api.interceptors.request.use((config) => {
   config.headers = {
@@ -68,9 +72,11 @@ export interface Hospital {
   id: number;
   name: string;
   address: string;
-  region: string;
+  phone_number: string;
+  message: string;
   is_favorited: boolean;
   emergency_transport: boolean;
+  image_url: string | null;
 }
 
 export interface Notification {
@@ -83,7 +89,6 @@ export interface SignUpParams {
   name: string;
   email: string;
   password: string;
-  hospital_id: number;
 }
 
 export interface SignInParams {
@@ -91,9 +96,6 @@ export interface SignInParams {
   password: string;
 }
 
-// ==============================
-// ページネーション用型
-// ==============================
 export interface FetchHospitalsParams {
   page: number;
   name?: string;
@@ -134,8 +136,19 @@ export const fetchHospitalsApi = async (
       region: params.region,
     },
   });
-
   return res.data;
+};
+
+export const fetchHospitalApi = async (id: number): Promise<Hospital> => {
+  const res = await api.get(`/hospitals/${id}`);
+  return res.data;
+};
+
+export const updateHospitalApi = async (
+  id: number,
+  formData: FormData
+): Promise<void> => {
+  await api.patch(`/hospitals/${id}`, formData);
 };
 
 // ==============================
@@ -160,9 +173,6 @@ export const toggleFavoriteApi = async (
   }
 };
 
-// ==============================
-// お気に入り一覧取得API（追加）
-// ==============================
 export const fetchFavoritesApi = async (): Promise<Hospital[]> => {
   const res = await api.get('/favorites');
   return res.data.hospitals;
