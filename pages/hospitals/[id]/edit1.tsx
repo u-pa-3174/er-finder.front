@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/router";
-import { fetchHospitalApi, updateHospitalApi } from "./lib/api";
+import { fetchHospitalApi, updateHospitalApi } from "../../lib/api";
 
 interface Hospital {
   id: number;
