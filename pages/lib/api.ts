@@ -24,12 +24,10 @@ export const setLogoutHandler = (fn: () => void) => {
 // リクエストインターセプター
 // ==============================
 api.interceptors.request.use((config) => {
-  config.headers = {
-    ...config.headers,
-    'access-token': Cookies.get('access-token') || '',
-    client: Cookies.get('client') || '',
-    uid: Cookies.get('uid') || '',
-  };
+  config.headers.set('access-token', Cookies.get('access-token') || '');
+  config.headers.set('client', Cookies.get('client') || '');
+  config.headers.set('uid', Cookies.get('uid') || '');
+
   return config;
 });
 
