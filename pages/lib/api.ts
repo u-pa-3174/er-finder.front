@@ -70,13 +70,13 @@ export interface Hospital {
   id: number;
   name: string;
   address: string;
-  region: string;           // ← 追加
+  region: string;           
   phone_number: string;
   message: string;
   is_favorited: boolean;
   emergency_transport: boolean;
   image_url: string | null;
-  hospital_id: number;      // ← 追加
+  hospital_id: number;      
 }
 
 export interface Notification {
