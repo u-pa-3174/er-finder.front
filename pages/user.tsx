@@ -7,7 +7,7 @@ interface User {
   id: number;
   name: string;
   email: string;
-  hospital_id: integer;
+  hospital_id: number | null;
 }
 
 const MyHospitalLink = () => {
