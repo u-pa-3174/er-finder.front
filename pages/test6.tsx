@@ -1,29 +1,29 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import { VscArrowCircleUp } from "react-icons/vsc";
 
-import Header from './components/Header';
-import Footer from './components/Footer';
-import SideBox from './components/SideBox';
-import HospitalList from './components/HospitalList';
-import { useAuth } from './context/AuthContext';
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import SideBox from "./components/SideBox";
+import HospitalList from "./components/HospitalList";
+import { useAuth } from "./context/AuthContext";
 import {
   fetchHospitalsApi,
   fetchNotificationsApi,
   toggleFavoriteApi,
   Hospital,
   Notification,
-} from './lib/api';
+} from "./lib/api";
 
 const Home: React.FC = () => {
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [searchText, setSearchText] = useState('');
-  const [selectedRegion, setSelectedRegion] = useState('');
+  const [searchText, setSearchText] = useState("");
+  const [selectedRegion, setSelectedRegion] = useState("");
   const { isLoggedIn, isGeneralUser } = useAuth();
 
-  // 👇 追加：スクロールボタン表示管理
+  // スクロールボタン表示管理
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   // ==============================
@@ -31,10 +31,15 @@ const Home: React.FC = () => {
   // ==============================
   const handleRefresh = async () => {
     try {
-      const hospitalData = await fetchHospitalsApi();
-      setHospitals(hospitalData);
+      const hospitalData = await fetchHospitalsApi({
+        page: 1,
+        name: searchText,
+        region: selectedRegion,
+      });
+
+      setHospitals(hospitalData.hospitals);
     } catch (error) {
-      console.error('病院データ取得エラー:', error);
+      console.error("病院データ取得エラー:", error);
     }
 
     if (isGeneralUser) {
@@ -42,7 +47,7 @@ const Home: React.FC = () => {
         const notificationData = await fetchNotificationsApi();
         setNotifications(notificationData);
       } catch (error) {
-        console.warn('通知データ取得失敗（無視可）:', error);
+        console.warn("通知データ取得失敗（無視可）:", error);
       }
     }
   };
@@ -51,14 +56,14 @@ const Home: React.FC = () => {
     handleRefresh();
   }, []);
 
-  // 👇 追加：スクロール検知
+  // スクロール検知
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 400);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // ==============================
@@ -78,7 +83,7 @@ const Home: React.FC = () => {
         )
       );
     } catch (error) {
-      console.error('お気に入り更新エラー:', error);
+      console.error("お気に入り更新エラー:", error);
     }
   };
 
@@ -88,7 +93,7 @@ const Home: React.FC = () => {
   const filteredHospitals = hospitals.filter((hospital) => {
     const matchSearch = hospital.name.includes(searchText);
     const matchRegion =
-      selectedRegion === '' || hospital.region === selectedRegion;
+      selectedRegion === "" || hospital.region === selectedRegion;
     return matchSearch && matchRegion;
   });
 
@@ -119,7 +124,6 @@ const Home: React.FC = () => {
 
       <Footer />
 
-      {/* 👇 スクロールトップボタン */}
       {showScrollTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -134,13 +138,13 @@ const Home: React.FC = () => {
           padding-top: 30px;
           background-color: #e8fef7;
         }
+
         .content {
           display: flex;
           gap: 50px;
           padding: 0px 125px;
         }
 
-        /* 👇 追加 */
         .scrollTopBtn {
           position: fixed;
           bottom: 30px;
