@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 
 interface Notification {
   id: number;
