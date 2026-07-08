@@ -122,9 +122,7 @@ const Home: React.FC = () => {
             setSearchText={setSearchText}
             selectedRegion={selectedRegion}
             setSelectedRegion={setSelectedRegion}
-            isGeneralUser={isGeneralUser}
             notifications={notifications}
-            onRefresh={handleRefresh}
           />
 
         </div>
