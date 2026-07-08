@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FavoriteList from './components/FavoriteList';
-import { useAuth } from './context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 import { fetchFavoritesApi, toggleFavoriteApi, Hospital } from './lib/api';
 
 const Favorites: React.FC = () => {
