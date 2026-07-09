@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { LuMapPinned, LuMessageSquareText } from "react-icons/lu";
 import { FaPhone, FaAmbulance } from "react-icons/fa";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 const AboutPage = () => {
   return (
