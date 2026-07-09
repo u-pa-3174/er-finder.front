@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { useRouter } from "next/router";
 import Cookies from "js-cookie";
 import { signInApi } from "./lib/api";
-import { useAuth } from "./context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 const Login = () => {
   const router = useRouter();
