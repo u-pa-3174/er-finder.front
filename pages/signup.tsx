@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import Cookies from "js-cookie";
-import { signUpApi } from "./lib/api";
+import { signUpApi } from "../lib/api";
 
 const SignUp = () => {
   const router = useRouter();

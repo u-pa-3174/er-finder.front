@@ -14,7 +14,7 @@ import {
   toggleFavoriteApi,
   Hospital,
   Notification,
-} from './lib/api';
+} from '../lib/api';
 
 const Home: React.FC = () => {
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
