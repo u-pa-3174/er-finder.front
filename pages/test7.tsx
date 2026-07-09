@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react';
 import { VscArrowCircleUp } from "react-icons/vsc";
 
-import Header from './components/Header';
-import Footer from './components/Footer';
-import SideBox from './components/SideBox';
-import HospitalList from './components/HospitalList';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import SideBox from '../components/SideBox';
+import HospitalList from '../components/HospitalList';
 import { useAuth } from '../context/AuthContext';
 import {
   fetchHospitalsApi,

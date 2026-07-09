@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { IoHomeOutline, IoRefreshOutline } from 'react-icons/io5';
 import { IoIosLogIn, IoIosLogOut } from 'react-icons/io';
 import { FaHospitalSymbol } from 'react-icons/fa';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 interface Props {
   onRefresh?: () => void;
