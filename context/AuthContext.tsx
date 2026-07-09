@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import axios from 'axios'
 import Cookies from 'js-cookie'
-import { setLogoutHandler } from '../pages/lib/api'
+import { setLogoutHandler } from '../lib/api'
 
 interface LoginUser {
   id: number
