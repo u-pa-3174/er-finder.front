@@ -1,40 +1,108 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ER-Finder
 
-## Getting Started
+福島県の救急病院の搬送受入状況を、オンラインでリアルタイムに確認できるサービスです。
 
-First, run the development server:
+[▶ デモを見る](URLを入れる)
+
+![ヒーロー画像](画像パスを入れる)
+
+---
+
+## サービス概要
+
+病院が受け入れ可否の情報を掲載・更新し、救急隊員はその情報を一目で確認できます。電話での一軒ずつの受け入れ確認をなくし、救急搬送の効率化を目指したサービスです。
+
+---
+
+## このサービスを作った理由
+
+胃腸風邪で40度の高熱が出て体が震えて立てなくなり、救急車のお世話になった経験があります。搬送先の病院が決まるまで、救急隊員は一軒ずつ電話で受入可否を確認しており、出発まで約40分かかりました。体調不良の中でその時間を待つのは非常につらいものでした。
+
+また、テレビ番組でこの問題が取り上げられているのを見たことがあり、重症や命に関わる状態の患者でも搬送先が決まらず6時間以上待たされるケースがあることを知りました。
+
+この経験から、救急隊員の負担を減らし、患者が一刻も早く適切な治療を受けられる環境を作りたいと考え、本サービスを開発しました。
+
+---
+
+## ユーザーについて
+
+本サービスには「病院管理者ユーザー」と「一般ユーザー」の2種類があります。
+
+### 病院管理者ユーザー
+
+自院の救急搬送受入情報を更新できるユーザーです。`hospital_id` を持っており、その値が管理対象の病院IDと一致することで権限が判定されます。
+
+**登録フロー**
+
+1. サービス利用を希望する病院は、Formspree経由の仮登録フォームから病院情報を送信
+2. 運営者が病院の電話番号に連絡し、本人確認を実施
+3. 確認が取れ次第、本登録・サービス利用開始
+
+なりすまし登録を防ぐため、本人確認を必須にしています。
+
+### 一般ユーザー（救急隊員向け）
+
+病院をお気に入り登録できるユーザーです。お気に入り登録した病院の受入情報が更新されると、通知を受け取ることができます。
+
+---
+
+## 主な機能
+
+- 病院一覧表示・検索・地域絞り込み・ページネーション
+- お気に入り登録・お気に入り一覧
+- お気に入り病院の受入情報更新時の通知機能
+- ログイン状態・ユーザー種別に応じた表示切り替え
+
+---
+
+## 技術スタック
+
+### フロントエンド
+- Next.js
+- TypeScript
+- styled-jsx
+
+### バックエンド
+- Ruby on Rails（APIモード）
+- PostgreSQL
+- devise-token-auth（認証）
+
+### インフラ・外部サービス
+- フロントエンド: Vercel
+- バックエンド: Render
+- 画像ストレージ: AWS S3
+- メール送信: Resend
+- 病院仮登録フォーム: Formspree
+
+---
+
+## セットアップ
+
+### 必要な環境
+- Ruby 3.1.2
+- Node.js
+- Docker
+
+### バックエンド
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone このリポジトリURL
+cd er-app
+docker compose build
+docker compose run web bundle exec rails db:create db:migrate
+docker compose up
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### フロントエンド
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## 今後の展望
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- リアルタイム通知のAction Cable対応（現在は手動更新ボタン）
