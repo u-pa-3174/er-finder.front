@@ -136,7 +136,7 @@ const Home: React.FC = () => {
         ))}
       </ul>
 
-      <h1>お気に入り登録済みの病院一覧</h1>
+      <h1>お気に入り登録済みの病院一</h1>
       <ul>
         {favoriteHospitals.map((hospital) => (
           <li key={hospital.id}>
