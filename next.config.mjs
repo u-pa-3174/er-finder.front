@@ -2,7 +2,16 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['localhost', 'er-finder.api'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'er-finder-api.onrender.com',
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+      },
+    ],
   },
 };
 
