@@ -124,7 +124,7 @@ export const signOutApi = async () => {
   return await api.delete('/auth/sign_out');
 };
 
-// ==============================
+// =============================
 // 病院API
 // ==============================
 export const fetchHospitalsApi = async (
