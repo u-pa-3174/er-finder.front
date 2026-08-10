@@ -1,19 +1,22 @@
 import { useState, FormEvent } from "react";
-import axios from "axios";
+import { forgotPasswordApi } from "../lib/api";
 
 const ForgotPassword = () => {
-  const [email, setEmail] = useState<string>("");
-  const [message, setMessage] = useState<string>("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+
     try {
-      await axios.post("http://localhost:3000/api/v1/auth/password", {
+      await forgotPasswordApi({
         email,
-        redirect_url: "http://localhost:9000/reset", // ← メールリンク先
+        redirect_url: "http://localhost:9000/reset",
       });
+
       setMessage("パスワードリセット用のメールを送信しました。");
     } catch (error: any) {
+      console.error(error.response?.data);
       setMessage("送信に失敗しました。メールアドレスを確認してください。");
     }
   };
@@ -21,6 +24,7 @@ const ForgotPassword = () => {
   return (
     <div>
       <h1>パスワードをお忘れですか？</h1>
+
       <form onSubmit={handleSubmit}>
         <input
           type="email"
@@ -29,8 +33,10 @@ const ForgotPassword = () => {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
+
         <button type="submit">送信</button>
       </form>
+
       {message && <p>{message}</p>}
     </div>
   );
