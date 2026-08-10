@@ -97,6 +97,11 @@ export interface SignInParams {
   password: string;
 }
 
+export interface PasswordResetParams {
+  email: string;
+  redirect_url: string;
+}
+
 export interface FetchHospitalsParams {
   page: number;
   name?: string;
@@ -128,6 +133,13 @@ export const signInApi = async (data: SignInParams) => {
 
 export const signOutApi = async () => {
   return await api.delete('/auth/sign_out');
+};
+
+//パスワードリセットメール
+export const forgotPasswordApi = async (
+  data: PasswordResetParams
+) => {
+  return await api.post("/auth/password", data);
 };
 
 // ==============================
