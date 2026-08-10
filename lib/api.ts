@@ -109,6 +109,12 @@ export interface HospitalsResponse {
   current_page: number;
 }
 
+export interface LoginUser {
+  id: number;
+  email: string;
+  hospital_id: number | null;
+}
+
 // ==============================
 // 認証API
 // ==============================
@@ -122,6 +128,20 @@ export const signInApi = async (data: SignInParams) => {
 
 export const signOutApi = async () => {
   return await api.delete('/auth/sign_out');
+};
+
+// ==============================
+// ログインユーザーAPI
+// ==============================
+export const fetchLoginUserApi = async (
+  uid: string,
+  client: string,
+  accessToken: string
+): Promise<LoginUser> => {
+  const res = await api.get<LoginUser>('/login_user', {
+    headers: { uid, client, 'access-token': accessToken },
+  });
+  return res.data;
 };
 
 // =============================
