@@ -1,13 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
-import axios from 'axios'
 import Cookies from 'js-cookie'
-import { setLogoutHandler } from '../lib/api'
-
-interface LoginUser {
-  id: number
-  email: string
-  hospital_id: number | null
-}
+import { setLogoutHandler, fetchLoginUserApi, LoginUser } from '../lib/api'
 
 interface AuthContextType {
   isLoggedIn: boolean
@@ -26,13 +19,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const fetchUser = async (uid: string, client: string, accessToken: string): Promise<LoginUser | null> => {
     try {
-      const res = await axios.get<LoginUser>(`${process.env.NEXT_PUBLIC_API_URL}/login_user`, {
-        headers: { uid, client, 'access-token': accessToken }
-      })
-      setCurrentUser(res.data)
+      const userData = await fetchLoginUserApi(uid, client, accessToken)
+      setCurrentUser(userData)
       setIsLoggedIn(true)
-      setIsGeneralUser(res.data.hospital_id === null)
-      return res.data
+      setIsGeneralUser(userData.hospital_id === null)
+      return userData
     } catch (error) {
       Cookies.remove('uid')
       Cookies.remove('client')
