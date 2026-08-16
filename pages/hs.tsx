@@ -2,58 +2,51 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import Cookies from "js-cookie";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { signUpApi } from "../lib/api";
+
+const signUpSchema = z.object({
+  name: z.string().min(1, "名前を入力してください"),
+  email: z
+    .string()
+    .min(1, "メールアドレスを入力してください")
+    .email("正しいメールアドレスを入力してください"),
+  password: z
+    .string()
+    .min(6, "6文字以上で入力してください")
+    .regex(/[a-zA-Z]/, "英字と数字を両方含めてください")
+    .regex(/[0-9]/, "英字と数字を両方含めてください"),
+  hospital_id: z.string().optional().or(z.literal("")),
+});
+
+type SignUpFormValues = z.infer<typeof signUpSchema>;
 
 const SignUp = () => {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", password: "", hospital_id: "" });
-  const [errors, setErrors] = useState<{
-    name?: string;
-    email?: string;
-    password?: string;
-    hospital_id?: string;
-  }>({});
+  const [serverError, setServerError] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignUpFormValues>({
+    resolver: zodResolver(signUpSchema),
+  });
 
-  const handleSignUpSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setErrors({});
+  const onSubmit = async (data: SignUpFormValues) => {
+    setServerError("");
     setLoading(true);
-
-    const newErrors: {
-      name?: string;
-      email?: string;
-      password?: string;
-      hospital_id?: string;
-    } = {};
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      newErrors.email = "正しいメールアドレスを入力してください";
-    }
-
-    if (form.password.length < 6) {
-      newErrors.password = "6文字以上で入力してください";
-    } else if (!/[a-zA-Z]/.test(form.password) || !/[0-9]/.test(form.password)) {
-      newErrors.password = "英字と数字を両方含めてください";
-    }
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      setLoading(false);
-      return;
-    }
 
     try {
       const response = await signUpApi({
-        name: form.name,
-        email: form.email,
-        password: form.password,
-        hospital_id: Number(form.hospital_id),
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        hospital_id: data.hospital_id ? Number(data.hospital_id) : undefined,
       });
 
       Cookies.set("uid", response.headers["uid"], { secure: true });
@@ -67,20 +60,16 @@ const SignUp = () => {
       Cookies.remove("access-token");
 
       if (!error.response) {
-        setErrors({ email: "通信エラーが発生しました。ネットワーク状況を確認してください。" });
-        setLoading(false);
+        setServerError("通信エラーが発生しました。ネットワーク状況を確認してください。");
         return;
       }
 
       const rawErrors = error.response?.data?.errors;
-
       if (rawErrors) {
-        setErrors({
-          name: rawErrors.name?.[0],
-          email: rawErrors.email?.[0],
-          password: rawErrors.password?.[0],
-          hospital_id: rawErrors.hospital_id?.[0],
-        });
+        const messages = Object.values(rawErrors).flat().join(" / ");
+        setServerError(messages || "登録に失敗しました");
+      } else {
+        setServerError("登録に失敗しました");
       }
     } finally {
       setLoading(false);
@@ -96,28 +85,25 @@ const SignUp = () => {
 
         <h1>サインアップ</h1>
 
-        <form onSubmit={handleSignUpSubmit}>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <div className="input-group">
             <label htmlFor="name">名前</label>
-            <input type="text" name="name" value={form.name} onChange={handleChange} required />
-            {errors.name && <p className="error">{errors.name}</p>}
+            <input type="text" id="name" {...register("name")} />
+            {errors.name && <p className="error">{errors.name.message}</p>}
           </div>
 
           <div className="input-group">
             <label htmlFor="email">メールアドレス</label>
-            <input type="email" name="email" value={form.email} onChange={handleChange} required />
-            {errors.email && <p className="error">{errors.email}</p>}
+            <input type="email" id="email" {...register("email")} />
+            {errors.email && <p className="error">{errors.email.message}</p>}
           </div>
 
           <div className="input-group">
             <label htmlFor="password">パスワード</label>
             <input
               type={showPassword ? "text" : "password"}
-              name="password"
-              value={form.password}
-              onChange={handleChange}
-              required
-              minLength={6}
+              id="password"
+              {...register("password")}
             />
             <p className="hint">※6文字以上・英字と数字を含めて入力してください</p>
             <label className="show-password">
@@ -128,14 +114,16 @@ const SignUp = () => {
               />
               パスワードを表示
             </label>
-            {errors.password && <p className="error">{errors.password}</p>}
+            {errors.password && <p className="error">{errors.password.message}</p>}
           </div>
 
           <div className="input-group">
             <label htmlFor="hospital_id">病院ID</label>
-            <input type="number" name="hospital_id" value={form.hospital_id} onChange={handleChange} />
-            {errors.hospital_id && <p className="error">{errors.hospital_id}</p>}
+            <input type="number" id="hospital_id" {...register("hospital_id")} />
+            {errors.hospital_id && <p className="error">{errors.hospital_id.message}</p>}
           </div>
+
+          {serverError && <p className="error">{serverError}</p>}
 
           <button type="submit" disabled={loading}>
             {loading ? "登録中…" : "登録する"}
