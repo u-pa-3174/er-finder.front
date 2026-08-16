@@ -18,7 +18,6 @@ const signUpSchema = z.object({
     .min(6, "6文字以上で入力してください")
     .regex(/[a-zA-Z]/, "英字と数字を両方含めてください")
     .regex(/[0-9]/, "英字と数字を両方含めてください"),
-  hospital_id: z.string().optional().or(z.literal("")),
 });
 
 type SignUpFormValues = z.infer<typeof signUpSchema>;
@@ -32,6 +31,7 @@ const SignUp = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm<SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
@@ -46,7 +46,6 @@ const SignUp = () => {
         name: data.name,
         email: data.email,
         password: data.password,
-        hospital_id: data.hospital_id ? Number(data.hospital_id) : undefined,
       });
 
       Cookies.set("uid", response.headers["uid"], { secure: true });
@@ -64,12 +63,12 @@ const SignUp = () => {
         return;
       }
 
-      const rawErrors = error.response?.data?.errors;
+      const rawErrors = error.response.data.errors;
+
       if (rawErrors) {
-        const messages = Object.values(rawErrors).flat().join(" / ");
-        setServerError(messages || "登録に失敗しました");
-      } else {
-        setServerError("登録に失敗しました");
+        if (rawErrors.name) setError("name", { message: rawErrors.name[0] });
+        if (rawErrors.email) setError("email", { message: rawErrors.email[0] });
+        if (rawErrors.password) setError("password", { message: rawErrors.password[0] });
       }
     } finally {
       setLoading(false);
@@ -87,22 +86,21 @@ const SignUp = () => {
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="input-group">
-            <label htmlFor="name">名前</label>
-            <input type="text" id="name" {...register("name")} />
+            <label>名前</label>
+            <input type="text" {...register("name")} />
             {errors.name && <p className="error">{errors.name.message}</p>}
           </div>
 
           <div className="input-group">
-            <label htmlFor="email">メールアドレス</label>
-            <input type="email" id="email" {...register("email")} />
+            <label>メールアドレス</label>
+            <input type="email" {...register("email")} />
             {errors.email && <p className="error">{errors.email.message}</p>}
           </div>
 
           <div className="input-group">
-            <label htmlFor="password">パスワード</label>
+            <label>パスワード</label>
             <input
               type={showPassword ? "text" : "password"}
-              id="password"
               {...register("password")}
             />
             <p className="hint">※6文字以上・英字と数字を含めて入力してください</p>
@@ -115,12 +113,6 @@ const SignUp = () => {
               パスワードを表示
             </label>
             {errors.password && <p className="error">{errors.password.message}</p>}
-          </div>
-
-          <div className="input-group">
-            <label htmlFor="hospital_id">病院ID</label>
-            <input type="number" id="hospital_id" {...register("hospital_id")} />
-            {errors.hospital_id && <p className="error">{errors.hospital_id.message}</p>}
           </div>
 
           {serverError && <p className="error">{serverError}</p>}
@@ -164,10 +156,7 @@ const SignUp = () => {
           color: #333;
           margin-bottom: 6px;
         }
-        input[type="text"],
-        input[type="email"],
-        input[type="password"],
-        input[type="number"] {
+        input {
           padding: 12px 10px;
           border: 1px solid #ccc;
           border-radius: 4px;
