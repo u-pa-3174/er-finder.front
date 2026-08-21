@@ -102,7 +102,10 @@ const Home: React.FC = () => {
   return (
     <>
       {/* 👇 開閉ボタン用の関数を渡す */}
-      <Header onRefresh={handleRefresh} onOpenSidebar={() => setIsSidebarOpen(true)} />
+      <Header
+  onRefresh={handleRefresh}
+  notifications={notifications}
+/>
 
       <main className="page">
         <div className="content">
