@@ -23,52 +23,62 @@ const Home: React.FC = () => {
   const [selectedRegion, setSelectedRegion] = useState('');
   const { isLoggedIn, isGeneralUser } = useAuth();
 
-  // 👇 追加：ページネーション
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-
-  // 👇 スクロールボタン
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   // ==============================
-  // データ取得（重要）
+  // 病院データ取得（検索条件が変わったときだけ）
   // ==============================
-  const handleRefresh = async () => {
+  const fetchHospitals = async () => {
     try {
       const data = await fetchHospitalsApi({
-        page: page,
+        page,
         name: searchText,
         region: selectedRegion,
       });
-
       setHospitals(data.hospitals);
       setTotalPages(data.total_pages);
-
     } catch (error) {
       console.error('病院データ取得エラー:', error);
     }
+  };
 
-    if (isGeneralUser) {
-      try {
-        const notificationData = await fetchNotificationsApi();
-        setNotifications(notificationData);
-      } catch (error) {
-        console.warn('通知データ取得失敗（無視可）:', error);
-      }
+  // ==============================
+  // 通知データ取得（検索とは切り離す）
+  // ==============================
+  const fetchNotifications = async () => {
+    if (!isGeneralUser) return;
+    try {
+      const notificationData = await fetchNotificationsApi();
+      setNotifications(notificationData);
+    } catch (error) {
+      console.warn('通知データ取得失敗（無視可）:', error);
     }
   };
 
-  // 👇 データ再取得トリガー
+  // 更新ボタン用：両方まとめて呼ぶ
+  const handleRefresh = () => {
+    fetchHospitals();
+    fetchNotifications();
+  };
+
+  // 検索条件が変わったときは病院データだけ再取得
   useEffect(() => {
-    handleRefresh();
+    fetchHospitals();
   }, [page, searchText, selectedRegion]);
 
-  // 👇 検索時はページを1に戻す（超重要）
+  // ログイン状態が変わったときだけ通知を取得
+  useEffect(() => {
+    fetchNotifications();
+  }, [isGeneralUser]);
+
+  // 検索時はページを1に戻す
   useEffect(() => {
     setPage(1);
   }, [searchText, selectedRegion]);
 
-  // 👇 スクロール検知
+  // スクロール検知
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 400);
@@ -130,7 +140,6 @@ const Home: React.FC = () => {
 
       <Footer />
 
-      {/* スクロールトップ */}
       {showScrollTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -166,6 +175,32 @@ const Home: React.FC = () => {
 
         .scrollTopBtn:hover {
           opacity: 0.7;
+        }
+
+        @media (max-width: 1024px) {
+          .content {
+            padding: 0px 40px;
+            gap: 24px;
+          }
+
+          .scrollTopBtn {
+            right: 40px;
+            font-size: 60px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .content {
+            flex-direction: column;
+            padding: 0px 16px;
+            gap: 20px;
+          }
+
+          .scrollTopBtn {
+            right: 16px;
+            bottom: 16px;
+            font-size: 48px;
+          }
         }
       `}</style>
     </>
