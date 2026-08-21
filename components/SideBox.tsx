@@ -1,6 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import { IoCloseOutline } from "react-icons/io5";
 import { useAuth } from "../context/AuthContext";
 
 interface Notification {
@@ -15,8 +14,6 @@ interface Props {
   selectedRegion: string;
   setSelectedRegion: (region: string) => void;
   notifications: Notification[];
-  isOpen?: boolean;
-  onClose?: () => void;
 }
 
 const SideBox: React.FC<Props> = ({
@@ -25,8 +22,6 @@ const SideBox: React.FC<Props> = ({
   selectedRegion,
   setSelectedRegion,
   notifications,
-  isOpen,
-  onClose,
 }) => {
 
   const { isLoggedIn, isGeneralUser } = useAuth();
@@ -42,305 +37,243 @@ const SideBox: React.FC<Props> = ({
   };
 
   return (
-    <>
-      {/* オーバーレイ（モバイル時、開いてるときだけ表示） */}
-      {isOpen && <div className="overlay" onClick={onClose} />}
+    <aside className="side-box">
 
-      <aside className={`side-box ${isOpen ? 'open' : ''}`}>
-
-        {/* 閉じるボタン（モバイル時のみ表示） */}
-        {onClose && (
-          <button className="close-btn" onClick={onClose}>
-            <IoCloseOutline size={26} />
-          </button>
-        )}
-
-        {!isLoggedIn && (
-          <>
-            <div className="info-section">
-              <div className="image">
-                <Image
-                  src="/救急隊員の方へ.png"
-                  alt="er-finder ロゴ"
-                  width={170}
-                  height={110}
-                  priority
-                  style={{ display: 'block', margin: '0 auto' }}
-                />
-              </div>
-              <p className="info-text">
-                新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
-              </p>
+      {!isLoggedIn && (
+        <>
+          <div className="info-section">
+            <div className="image">
+              <Image
+                src="/救急隊員の方へ.png"
+                alt="er-finder ロゴ"
+                width={170}
+                height={110}
+                priority
+                style={{ display: 'block', margin: '0 auto' }}
+              />
             </div>
-
-            <hr className="divider" />
-
-            <div className="info-section">
-              <div className="image">
-                <Image
-                  src="/病院関係者の方へ.png"
-                  alt="er-finder ロゴ"
-                  width={170}
-                  height={110}
-                  priority
-                  style={{ display: 'block', margin: '0 auto' }}
-                />
-              </div>
-              <p className="info-text">
-                受け入れ情報の掲載を希望される病院様はこちら
-              </p>
-            </div>
-
-            <hr className="divider" />
-          </>
-        )}
-
-        <div className="icon-title-wrapper">
-          <Image
-            src="/病院を探す.png"
-            alt="er-finder ロゴ"
-            width={160}
-            height={110}
-            priority
-            style={{ display: 'block', margin: '0 auto' }}
-          />
-        </div>
-
-        <div className="search-frame">
-          <h3 className="search-title">フリーワードで探す</h3>
-          <input
-            type="text"
-            className="search-bar"
-            placeholder="病院名で検索"
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-          />
-        </div>
-
-        <div className="search-frame">
-          <h3 className="search-title">地域から探す</h3>
-          <select
-            value={selectedRegion}
-            onChange={(e) => setSelectedRegion(e.target.value)}
-            className="select-box"
-          >
-            <option value="">福島県全域</option>
-            <option value="福島市">福島市</option>
-            <option value="郡山市">郡山市</option>
-            <option value="会津若松市">会津若松市</option>
-          </select>
-        </div>
-
-        <div className="search-frame clear-frame">
-          <p
-            className="clear-text"
-            onClick={() => {
-              setSearchText("");
-              setSelectedRegion("");
-            }}
-          >
-            すべてをクリア
-          </p>
-        </div>
-
-        {isGeneralUser && (
-          <div className="notification-box">
-            <h3 className="notification-title">🔔 通知</h3>
-
-            {notifications.length === 0 ? (
-              <p className="no-notification">通知はありません</p>
-            ) : (
-              notifications.map((n) => (
-                <div key={n.id} className="notification-item">
-                  <span className="notification-time">
-                    {formatDate(n.created_at)}
-                  </span>
-                  <span className="notification-message">
-                    {n.message}
-                  </span>
-                </div>
-              ))
-            )}
+            <p className="info-text">
+              新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
+            </p>
           </div>
-        )}
 
-        <style jsx>{`
-          .side-box {
-            width: 340px;
-            background-color: #ffffff;
-            border: 1px solid #ccc;
-            height: fit-content;
-          }
+          <hr className="divider" />
 
-          .close-btn {
-            display: none;
-          }
+          <div className="info-section">
+            <div className="image">
+              <Image
+                src="/病院関係者の方へ.png"
+                alt="er-finder ロゴ"
+                width={170}
+                height={110}
+                priority
+                style={{ display: 'block', margin: '0 auto' }}
+              />
+            </div>
+            <p className="info-text">
+              受け入れ情報の掲載を希望される病院様はこちら
+            </p>
+          </div>
 
-          .info-section {
-            text-align: center;
-          }
+          <hr className="divider" />
+        </>
+      )}
 
-          .image {
-            margin-top: 16px;
-          }
+      <div className="icon-title-wrapper">
+        <Image
+          src="/病院を探す.png"
+          alt="er-finder ロゴ"
+          width={160}
+          height={110}
+          priority
+          style={{ display: 'block', margin: '0 auto' }}
+        />
+      </div>
 
-          .info-text {
-            font-size: 13px;
-            line-height: 1.6;
-            margin: 13px 10px;
-            color: #666;
-          }
+      <div className="search-frame">
+        <h3 className="search-title">フリーワードで探す</h3>
+        <input
+          type="text"
+          className="search-bar"
+          placeholder="病院名で検索"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+        />
+      </div>
 
-          .divider {
-            border: none;
-            border-top: 1px solid #2c7be5;
-            margin: 0;
-          }
+      <div className="search-frame">
+        <h3 className="search-title">地域から探す</h3>
+        <select
+          value={selectedRegion}
+          onChange={(e) => setSelectedRegion(e.target.value)}
+          className="select-box"
+        >
+          <option value="">福島県全域</option>
+          <option value="福島市">福島市</option>
+          <option value="郡山市">郡山市</option>
+          <option value="会津若松市">会津若松市</option>
+        </select>
+      </div>
 
-          .icon-title-wrapper {
-            text-align: center;
-            padding: 12px 0 12px 0;
-            border-bottom: 1px dashed #ccc;
-            line-height: 0;
-          }
+      <div className="search-frame clear-frame">
+        <p
+          className="clear-text"
+          onClick={() => {
+            setSearchText("");
+            setSelectedRegion("");
+          }}
+        >
+          すべてをクリア
+        </p>
+      </div>
 
-          .search-frame {
-            padding: 20px 25px;
-            border-bottom: 1px dashed #ccc;
-          }
+      {isGeneralUser && (
+        <div className="notification-box">
+          <h3 className="notification-title">🔔 通知</h3>
 
-          .clear-frame {
-            border-bottom: none;
-          }
+          {notifications.length === 0 ? (
+            <p className="no-notification">通知はありません</p>
+          ) : (
+            notifications.map((n) => (
+              <div key={n.id} className="notification-item">
+                <span className="notification-time">
+                  {formatDate(n.created_at)}
+                </span>
+                <span className="notification-message">
+                  {n.message}
+                </span>
+              </div>
+            ))
+          )}
+        </div>
+      )}
 
-          .search-title {
-            color: #7a7878;
-            font-weight: bold;
-            font-size: 14px;
-            margin-bottom: 8px;
-          }
+      <style jsx>{`
+        .side-box {
+          width: 340px;
+          background-color: #ffffff;
+          border: 1px solid #ccc;
+          height: fit-content;
+        }
 
-          .search-bar {
-            width: 100%;
-            padding: 6px;
-            font-size: 14px;
-            box-sizing: border-box;
-          }
+        .info-section {
+          text-align: center;
+        }
 
-          .select-box {
-            width: 100%;
-            padding: 6px;
-            font-size: 14px;
-            box-sizing: border-box;
-          }
+        .image {
+          margin-top: 16px;
+        }
 
-          .clear-text {
-            font-size: 13px;
-            color: #2c7be5;
-            text-align: center;
-            cursor: pointer;
-            margin: 0;
-          }
+        .info-text {
+          font-size: 13px;
+          line-height: 1.6;
+          margin: 13px 10px;
+          color: #666;
+        }
 
-          .clear-text:hover {
-            text-decoration: underline;
-          }
+        .divider {
+          border: none;
+          border-top: 1px solid #2c7be5;
+          margin: 0;
+        }
 
-          .notification-box {
-            margin: 16px 12px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #e0eeff;
-            background-color: #f5f9ff;
-          }
+        .icon-title-wrapper {
+          text-align: center;
+          padding: 12px 0 12px 0;
+          border-bottom: 1px dashed #ccc;
+          line-height: 0;
+        }
 
-          .notification-title {
-            font-size: 13px;
-            font-weight: bold;
-            color: #fff;
-            background-color: #2c7be5;
-            padding: 8px 12px;
-            margin: 0;
-          }
+        .search-frame {
+          padding: 20px 25px;
+          border-bottom: 1px dashed #ccc;
+        }
 
-          .notification-item {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            font-size: 13px;
-            padding: 10px 12px;
-            border-bottom: 1px solid #e0eeff;
-          }
+        .clear-frame {
+          border-bottom: none;
+        }
 
-          .notification-item:last-child {
-            border-bottom: none;
-          }
+        .search-title {
+          color: #7a7878;
+          font-weight: bold;
+          font-size: 14px;
+          margin-bottom: 8px;
+        }
 
-          .notification-time {
-            color: #999;
-            font-size: 11px;
-          }
+        .search-bar {
+          width: 100%;
+          padding: 6px;
+          font-size: 14px;
+          box-sizing: border-box;
+        }
 
-          .notification-message {
-            color: #333;
-            line-height: 1.5;
-          }
+        .select-box {
+          width: 100%;
+          padding: 6px;
+          font-size: 14px;
+          box-sizing: border-box;
+        }
 
-          .no-notification {
-            font-size: 13px;
-            color: #999;
-            text-align: center;
-            padding: 16px 0;
-          }
+        .clear-text {
+          font-size: 13px;
+          color: #2c7be5;
+          text-align: center;
+          cursor: pointer;
+          margin: 0;
+        }
 
-          .overlay {
-            display: none;
-          }
+        .clear-text:hover {
+          text-decoration: underline;
+        }
 
-          @media (max-width: 768px) {
-            .side-box {
-              position: fixed;
-              top: 0;
-              right: -100%;
-              width: 80%;
-              max-width: 320px;
-              height: 100vh;
-              z-index: 2000;
-              overflow-y: auto;
-              transition: right 0.3s ease;
-              box-shadow: -2px 0 12px rgba(0, 0, 0, 0.15);
-            }
+        .notification-box {
+          margin: 16px 12px;
+          border-radius: 8px;
+          overflow: hidden;
+          border: 1px solid #e0eeff;
+          background-color: #f5f9ff;
+        }
 
-            .side-box.open {
-              right: 0;
-            }
+        .notification-title {
+          font-size: 13px;
+          font-weight: bold;
+          color: #fff;
+          background-color: #2c7be5;
+          padding: 8px 12px;
+          margin: 0;
+        }
 
-            .close-btn {
-              display: block;
-              position: absolute;
-              top: 12px;
-              right: 12px;
-              background: none;
-              border: none;
-              cursor: pointer;
-              color: #333;
-              z-index: 2100;
-            }
+        .notification-item {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          font-size: 13px;
+          padding: 10px 12px;
+          border-bottom: 1px solid #e0eeff;
+        }
 
-            .overlay {
-              display: block;
-              position: fixed;
-              top: 0;
-              left: 0;
-              width: 100%;
-              height: 100%;
-              background: rgba(0, 0, 0, 0.4);
-              z-index: 1900;
-            }
-          }
-        `}</style>
-      </aside>
-    </>
+        .notification-item:last-child {
+          border-bottom: none;
+        }
+
+        .notification-time {
+          color: #999;
+          font-size: 11px;
+        }
+
+        .notification-message {
+          color: #333;
+          line-height: 1.5;
+        }
+
+        .no-notification {
+          font-size: 13px;
+          color: #999;
+          text-align: center;
+          padding: 16px 0;
+        }
+      `}</style>
+    </aside>
   );
 };
 
