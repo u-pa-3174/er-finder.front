@@ -1,9 +1,13 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { IoHomeOutline, IoRefreshOutline, IoSearchOutline } from 'react-icons/io5';
-import { IoIosLogIn, IoIosLogOut } from 'react-icons/io';
-import { FaHospitalSymbol } from 'react-icons/fa';
-import { useAuth } from '../context/AuthContext';
+import Link from "next/link";
+import Image from "next/image";
+import {
+  IoHomeOutline,
+  IoRefreshOutline,
+  IoSearchOutline,
+} from "react-icons/io5";
+import { IoIosLogIn, IoIosLogOut } from "react-icons/io";
+import { FaHospitalSymbol } from "react-icons/fa";
+import { useAuth } from "../context/AuthContext";
 
 interface Props {
   onRefresh?: () => void;
@@ -29,6 +33,7 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
             />
           </Link>
         </div>
+
         <div className="sub-title">イーアール・ファインダー</div>
       </div>
 
@@ -44,54 +49,75 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
         {/* 更新ボタン */}
         {onRefresh && (
           <button className="button" onClick={onRefresh}>
-            <IoRefreshOutline style={{ fontSize: '60px', color: 'blue' }} />
+            <IoRefreshOutline
+              style={{ fontSize: "60px", color: "blue" }}
+            />
             <span>更新</span>
           </button>
         )}
 
-        {/* 👇 検索・絞り込みボタン（スマホ限定で表示） */}
+        {/* 検索・絞り込みボタン（スマホ限定） */}
         {onOpenSidebar && (
-          <button className="button sidebar-toggle" onClick={onOpenSidebar}>
-            <IoSearchOutline style={{ fontSize: '60px', color: 'blue' }} />
+          <button
+            className="button sidebar-toggle"
+            onClick={onOpenSidebar}
+          >
+            <IoSearchOutline
+              style={{ fontSize: "60px", color: "blue" }}
+            />
             <span>検索</span>
           </button>
         )}
 
+        {/* 病院ユーザー */}
         {isLoggedIn && hasHospital && (
           <Link href={`/hospitals/${currentUser.hospital_id}/edit`}>
             <button className="button">
-              <FaHospitalSymbol style={{ fontSize: '60px', color: 'blue' }} />
+              <FaHospitalSymbol
+                style={{ fontSize: "60px", color: "blue" }}
+              />
               <span>自分の病院</span>
             </button>
           </Link>
         )}
 
+        {/* 一般ユーザー */}
         {isLoggedIn && !hasHospital && (
-          <Link href="/favorites" style={{ textDecoration: 'none' }}>
+          <Link href="/favorites" style={{ textDecoration: "none" }}>
             <button className="button">
-              <FaHospitalSymbol style={{ fontSize: '60px', color: 'blue' }} />
+              <FaHospitalSymbol
+                style={{ fontSize: "60px", color: "blue" }}
+              />
               <span>お気に入り</span>
             </button>
           </Link>
         )}
 
-        <Link href="/" style={{ textDecoration: 'none' }}>
+        {/* ホーム */}
+        <Link href="/" style={{ textDecoration: "none" }}>
           <button className="button">
-            <IoHomeOutline style={{ fontSize: '60px', color: 'blue' }} />
+            <IoHomeOutline
+              style={{ fontSize: "60px", color: "blue" }}
+            />
             <span>ホーム</span>
           </button>
         </Link>
 
+        {/* ログイン・ログアウト */}
         {!isLoggedIn ? (
           <Link href="/login6">
             <button className="button">
-              <IoIosLogIn style={{ fontSize: '60px', color: 'blue' }} />
+              <IoIosLogIn
+                style={{ fontSize: "60px", color: "blue" }}
+              />
               <span>ログイン</span>
             </button>
           </Link>
         ) : (
           <button className="button" onClick={logout}>
-            <IoIosLogOut style={{ fontSize: '60px', color: 'blue' }} />
+            <IoIosLogOut
+              style={{ fontSize: "60px", color: "blue" }}
+            />
             <span>ログアウト</span>
           </button>
         )}
@@ -111,14 +137,17 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
           top: 0;
           z-index: 1000;
         }
+
         .left-section {
           display: flex;
           flex-direction: column;
           margin-left: 110px;
         }
+
         .logo {
           margin-bottom: 0.5px;
         }
+
         .sub-title {
           font-size: 12px;
           text-align: center;
@@ -127,22 +156,26 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
           width: 165px;
           margin-left: 3px;
         }
+
         .right-section {
           flex: 1;
           margin-right: 305px;
           max-width: 210px;
         }
+
         .info-text {
           font-size: 12px;
           color: #333;
           line-height: 1.4;
         }
+
         .nav {
           margin-right: 3cm;
           display: flex;
           gap: 3px;
           margin-left: -90px;
         }
+
         .button {
           width: 3cm;
           height: 90px;
@@ -156,12 +189,13 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
           flex-direction: column;
           align-items: center;
         }
+
         .button:hover {
           background-color: #9e979794;
           cursor: pointer;
         }
 
-        /* 👇 PCでは検索ボタンを隠す（SideBoxが常に見えてるので不要） */
+        /* PCでは検索ボタンを隠す */
         .sidebar-toggle {
           display: none;
         }
@@ -170,9 +204,11 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
           .left-section {
             margin-left: 20px;
           }
+
           .right-section {
             display: none;
           }
+
           .nav {
             margin-right: 20px;
             margin-left: 0;
@@ -184,19 +220,22 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
             padding: 0 12px;
             height: 70px;
           }
+
           .left-section {
             margin-left: 0;
           }
+
           .button {
             width: auto;
             padding: 4px 8px;
             font-size: 12px;
           }
+
           .button :global(svg) {
             font-size: 32px !important;
           }
 
-          /* 👇 スマホでは検索ボタンを表示 */
+          /* スマホでは検索ボタンを表示 */
           .sidebar-toggle {
             display: flex;
           }
