@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { IoHomeOutline, IoRefreshOutline, IoMenuOutline } from 'react-icons/io5';
+import { IoHomeOutline, IoRefreshOutline, IoSearchOutline } from 'react-icons/io5';
 import { IoIosLogIn, IoIosLogOut } from 'react-icons/io';
 import { FaHospitalSymbol } from 'react-icons/fa';
 import { useAuth } from '../context/AuthContext';
 
 interface Props {
   onRefresh?: () => void;
-  onMenuOpen?: () => void;
+  onOpenSidebar?: () => void;
 }
 
-const Header = ({ onRefresh, onMenuOpen }: Props) => {
+const Header = ({ onRefresh, onOpenSidebar }: Props) => {
   const { isLoggedIn, currentUser, logout } = useAuth();
 
   const hasHospital = currentUser?.hospital_id;
@@ -41,10 +41,19 @@ const Header = ({ onRefresh, onMenuOpen }: Props) => {
       )}
 
       <nav className="nav">
+        {/* 更新ボタン */}
         {onRefresh && (
           <button className="button" onClick={onRefresh}>
             <IoRefreshOutline style={{ fontSize: '60px', color: 'blue' }} />
             <span>更新</span>
+          </button>
+        )}
+
+        {/* 👇 検索・絞り込みボタン（スマホ限定で表示） */}
+        {onOpenSidebar && (
+          <button className="button sidebar-toggle" onClick={onOpenSidebar}>
+            <IoSearchOutline style={{ fontSize: '60px', color: 'blue' }} />
+            <span>検索</span>
           </button>
         )}
 
@@ -88,13 +97,6 @@ const Header = ({ onRefresh, onMenuOpen }: Props) => {
         )}
       </nav>
 
-      {/* ハンバーガーメニュー（モバイル時のみ表示） */}
-      {onMenuOpen && (
-        <button className="hamburger-btn" onClick={onMenuOpen}>
-          <IoMenuOutline size={28} />
-        </button>
-      )}
-
       <style jsx>{`
         .header {
           display: flex;
@@ -109,17 +111,14 @@ const Header = ({ onRefresh, onMenuOpen }: Props) => {
           top: 0;
           z-index: 1000;
         }
-
         .left-section {
           display: flex;
           flex-direction: column;
           margin-left: 110px;
         }
-
         .logo {
           margin-bottom: 0.5px;
         }
-
         .sub-title {
           font-size: 12px;
           text-align: center;
@@ -128,26 +127,22 @@ const Header = ({ onRefresh, onMenuOpen }: Props) => {
           width: 165px;
           margin-left: 3px;
         }
-
         .right-section {
           flex: 1;
           margin-right: 305px;
           max-width: 210px;
         }
-
         .info-text {
           font-size: 12px;
           color: #333;
           line-height: 1.4;
         }
-
         .nav {
           margin-right: 3cm;
           display: flex;
           gap: 3px;
           margin-left: -90px;
         }
-
         .button {
           width: 3cm;
           height: 90px;
@@ -157,45 +152,53 @@ const Header = ({ onRefresh, onMenuOpen }: Props) => {
           border-radius: 0;
           cursor: pointer;
           font-size: 16px;
-          font-weight: 500;
           display: flex;
           flex-direction: column;
           align-items: center;
         }
-
         .button:hover {
           background-color: #9e979794;
           cursor: pointer;
         }
 
-        .hamburger-btn {
+        /* 👇 PCでは検索ボタンを隠す（SideBoxが常に見えてるので不要） */
+        .sidebar-toggle {
           display: none;
-          background: none;
-          border: none;
-          cursor: pointer;
-          color: #333;
-          padding: 8px;
+        }
+
+        @media (max-width: 1024px) {
+          .left-section {
+            margin-left: 20px;
+          }
+          .right-section {
+            display: none;
+          }
+          .nav {
+            margin-right: 20px;
+            margin-left: 0;
+          }
         }
 
         @media (max-width: 768px) {
           .header {
-            padding: 0 16px;
+            padding: 0 12px;
+            height: 70px;
           }
-
           .left-section {
             margin-left: 0;
           }
-
-          .right-section {
-            display: none;
+          .button {
+            width: auto;
+            padding: 4px 8px;
+            font-size: 12px;
+          }
+          .button :global(svg) {
+            font-size: 32px !important;
           }
 
-          .nav {
-            display: none;
-          }
-
-          .hamburger-btn {
-            display: block;
+          /* 👇 スマホでは検索ボタンを表示 */
+          .sidebar-toggle {
+            display: flex;
           }
         }
       `}</style>
