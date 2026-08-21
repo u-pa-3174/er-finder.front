@@ -1,23 +1,43 @@
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
   IoHomeOutline,
   IoRefreshOutline,
-  IoSearchOutline,
+  IoMenuOutline,
+  IoCloseOutline,
 } from "react-icons/io5";
 import { IoIosLogIn, IoIosLogOut } from "react-icons/io";
 import { FaHospitalSymbol } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 
-interface Props {
-  onRefresh?: () => void;
-  onOpenSidebar?: () => void;
+interface Notification {
+  id: number;
+  message: string;
+  created_at: string;
 }
 
-const Header = ({ onRefresh, onOpenSidebar }: Props) => {
-  const { isLoggedIn, currentUser, logout } = useAuth();
+interface Props {
+  onRefresh?: () => void;
+  notifications?: Notification[];
+}
+
+const Header = ({ onRefresh, notifications = [] }: Props) => {
+  const { isLoggedIn, currentUser, isGeneralUser, logout } = useAuth();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const hasHospital = currentUser?.hospital_id;
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+
+    return date.toLocaleString("ja-JP", {
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
 
   return (
     <header className="header">
@@ -45,8 +65,8 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
         </div>
       )}
 
+      {/* PC用ナビ */}
       <nav className="nav">
-        {/* 更新ボタン */}
         {onRefresh && (
           <button className="button" onClick={onRefresh}>
             <IoRefreshOutline
@@ -56,62 +76,48 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
           </button>
         )}
 
-        {/* 検索・絞り込みボタン（スマホ限定） */}
-        {onOpenSidebar && (
-          <button
-            className="button sidebar-toggle"
-            onClick={onOpenSidebar}
-          >
-            <IoSearchOutline
-              style={{ fontSize: "60px", color: "blue" }}
-            />
-            <span>検索</span>
-          </button>
-        )}
-
-        {/* 病院ユーザー */}
         {isLoggedIn && hasHospital && (
-          <Link href={`/hospitals/${currentUser.hospital_id}/edit`}>
-            <button className="button">
-              <FaHospitalSymbol
-                style={{ fontSize: "60px", color: "blue" }}
-              />
-              <span>自分の病院</span>
-            </button>
-          </Link>
-        )}
-
-        {/* 一般ユーザー */}
-        {isLoggedIn && !hasHospital && (
-          <Link href="/favorites" style={{ textDecoration: "none" }}>
-            <button className="button">
-              <FaHospitalSymbol
-                style={{ fontSize: "60px", color: "blue" }}
-              />
-              <span>お気に入り</span>
-            </button>
-          </Link>
-        )}
-
-        {/* ホーム */}
-        <Link href="/" style={{ textDecoration: "none" }}>
-          <button className="button">
-            <IoHomeOutline
+          <Link
+            href={`/hospitals/${currentUser.hospital_id}/edit`}
+            className="button"
+          >
+            <FaHospitalSymbol
               style={{ fontSize: "60px", color: "blue" }}
             />
-            <span>ホーム</span>
-          </button>
+            <span>自分の病院</span>
+          </Link>
+        )}
+
+        {isLoggedIn && !hasHospital && (
+          <Link
+            href="/favorites"
+            className="button"
+            style={{ textDecoration: "none" }}
+          >
+            <FaHospitalSymbol
+              style={{ fontSize: "60px", color: "blue" }}
+            />
+            <span>お気に入り</span>
+          </Link>
+        )}
+
+        <Link
+          href="/"
+          className="button"
+          style={{ textDecoration: "none" }}
+        >
+          <IoHomeOutline
+            style={{ fontSize: "60px", color: "blue" }}
+          />
+          <span>ホーム</span>
         </Link>
 
-        {/* ログイン・ログアウト */}
         {!isLoggedIn ? (
-          <Link href="/login6">
-            <button className="button">
-              <IoIosLogIn
-                style={{ fontSize: "60px", color: "blue" }}
-              />
-              <span>ログイン</span>
-            </button>
+          <Link href="/login6" className="button">
+            <IoIosLogIn
+              style={{ fontSize: "60px", color: "blue" }}
+            />
+            <span>ログイン</span>
           </Link>
         ) : (
           <button className="button" onClick={logout}>
@@ -122,6 +128,123 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
           </button>
         )}
       </nav>
+
+      {/* スマホ用ハンバーガーボタン */}
+      <button
+        className="menu-toggle"
+        onClick={() => setIsMenuOpen(true)}
+      >
+        <IoMenuOutline size={28} />
+      </button>
+
+      {/* オーバーレイ */}
+      {isMenuOpen && (
+        <div
+          className="overlay"
+          onClick={() => setIsMenuOpen(false)}
+        />
+      )}
+
+      {/* スマホ用メニュー */}
+      <div className={`mobile-menu ${isMenuOpen ? "open" : ""}`}>
+        <button
+          className="close-btn"
+          onClick={() => setIsMenuOpen(false)}
+        >
+          <IoCloseOutline size={26} />
+        </button>
+
+        <ul className="menu-list">
+          {onRefresh && (
+            <li
+              onClick={() => {
+                onRefresh();
+                setIsMenuOpen(false);
+              }}
+            >
+              更新
+            </li>
+          )}
+
+          {isLoggedIn && hasHospital && (
+            <li>
+              <Link
+                href={`/hospitals/${currentUser.hospital_id}/edit`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                自分の病院
+              </Link>
+            </li>
+          )}
+
+          {isLoggedIn && !hasHospital && (
+            <li>
+              <Link
+                href="/favorites"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                お気に入り
+              </Link>
+            </li>
+          )}
+
+          <li>
+            <Link
+              href="/"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              ホーム
+            </Link>
+          </li>
+
+          {!isLoggedIn ? (
+            <li>
+              <Link
+                href="/login6"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                ログイン
+              </Link>
+            </li>
+          ) : (
+            <li
+              onClick={() => {
+                logout();
+                setIsMenuOpen(false);
+              }}
+            >
+              ログアウト
+            </li>
+          )}
+        </ul>
+
+        {isGeneralUser && (
+          <div className="notification-box">
+            <h3 className="notification-title">🔔 通知</h3>
+
+            {notifications.length === 0 ? (
+              <p className="no-notification">
+                通知はありません
+              </p>
+            ) : (
+              notifications.map((n) => (
+                <div
+                  key={n.id}
+                  className="notification-item"
+                >
+                  <span className="notification-time">
+                    {formatDate(n.created_at)}
+                  </span>
+
+                  <span className="notification-message">
+                    {n.message}
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+      </div>
 
       <style jsx>{`
         .header {
@@ -188,6 +311,7 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
           display: flex;
           flex-direction: column;
           align-items: center;
+          text-decoration: none;
         }
 
         .button:hover {
@@ -195,24 +319,21 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
           cursor: pointer;
         }
 
-        /* PCでは検索ボタンを隠す */
-        .sidebar-toggle {
+        /* ハンバーガーボタン：PCでは隠す */
+        .menu-toggle {
+          display: none;
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: #333;
+        }
+
+        .overlay {
           display: none;
         }
 
-        @media (max-width: 1024px) {
-          .left-section {
-            margin-left: 20px;
-          }
-
-          .right-section {
-            display: none;
-          }
-
-          .nav {
-            margin-right: 20px;
-            margin-left: 0;
-          }
+        .mobile-menu {
+          display: none;
         }
 
         @media (max-width: 768px) {
@@ -225,19 +346,127 @@ const Header = ({ onRefresh, onOpenSidebar }: Props) => {
             margin-left: 0;
           }
 
-          .button {
-            width: auto;
-            padding: 4px 8px;
-            font-size: 12px;
+          .right-section {
+            display: none;
           }
 
-          .button :global(svg) {
-            font-size: 32px !important;
+          /* PC用ナビを隠す */
+          .nav {
+            display: none;
           }
 
-          /* スマホでは検索ボタンを表示 */
-          .sidebar-toggle {
+          /* ハンバーガーボタンを表示 */
+          .menu-toggle {
+            display: block;
+          }
+
+          /* オーバーレイ */
+          .overlay {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1900;
+          }
+
+          /* スマホ用メニュー本体 */
+          .mobile-menu {
+            display: block;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 75%;
+            max-width: 300px;
+            height: 100vh;
+            background: #fff;
+            z-index: 2000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -2px 0 12px rgba(0, 0, 0, 0.15);
+          }
+
+          .mobile-menu.open {
+            right: 0;
+          }
+
+          .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #333;
+          }
+
+          .menu-list {
+            list-style: none;
+            margin: 0;
+            padding: 60px 0 0 0;
+          }
+
+          .menu-list li {
+            padding: 16px 24px;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            color: #333;
+            cursor: pointer;
+          }
+
+          .menu-list li :global(a) {
+            color: #333;
+            text-decoration: none;
+            display: block;
+          }
+
+          .notification-box {
+            margin: 16px 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e0eeff;
+            background-color: #f5f9ff;
+          }
+
+          .notification-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #2c7be5;
+            padding: 8px 12px;
+            margin: 0;
+          }
+
+          .notification-item {
             display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 13px;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0eeff;
+          }
+
+          .notification-item:last-child {
+            border-bottom: none;
+          }
+
+          .notification-time {
+            color: #999;
+            font-size: 11px;
+          }
+
+          .notification-message {
+            color: #333;
+            line-height: 1.5;
+          }
+
+          .no-notification {
+            font-size: 13px;
+            color: #999;
+            text-align: center;
+            padding: 16px 0;
           }
         }
       `}</style>
