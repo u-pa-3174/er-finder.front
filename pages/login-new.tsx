@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Image from 'next/image';
+import Image from "next/image";
 import { useRouter } from "next/router";
 import Cookies from "js-cookie";
 import { useForm } from "react-hook-form";
@@ -8,7 +8,6 @@ import { z } from "zod";
 import { signInApi } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 
-＃loginschema変数に、各フォームごと（キーごと）に、データのルールをまとめて定義してる（フォームごとにオブジェクト形式でルールブックを作ってるかんじ）z.object({...})は、「オブジェクト形式でデータを検証するルール」という意味。
 const loginSchema = z.object({
   email: z
     .string()
@@ -19,8 +18,6 @@ const loginSchema = z.object({
     .min(1, "パスワードを入力してください"),
 });
 
-＃typeof 〜は「〜という変数の型情報を取得する」という意味です。
-＃z.infer<...>はその型情報を受け取って、対応するTypeScriptの型に変換します。
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 const Login = () => {
@@ -30,17 +27,12 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
 
-＃useformはログインページ同様。
-＃revolverは、react-hook-form側が用意してる「外部のバリデーションライブラリと連携するための差し込み口」の名前。
-＃zodResolver(loginSchema)の、zodschemaは、zodルールブックを引数で渡すと、zodのルールをreact-hook-formが理解できる形に変換してくれる
-＃フックフォームにルールブックをresolverとして渡すと、フォーム送信のたびに、react-hook-formが自動でこのルールと入力内容を照らし合わせてチェックしてくれます。
-条件に違反していたら、指定したメッセージがerrors.email.messageやerrors.password.messageに自動で入る、という仕組みです。
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema), // zodのルールをreact-hook-formに接続
+    resolver: zodResolver(loginSchema),
   });
 
   const onSubmit = async (data: LoginFormValues) => {
@@ -57,9 +49,9 @@ const Login = () => {
       const client = response.headers["client"];
       const accessToken = response.headers["access-token"];
 
-      Cookies.set("uid", uid);
-      Cookies.set("client", client);
-      Cookies.set("access-token", accessToken);
+      Cookies.set("uid", uid, { secure: true });
+      Cookies.set("client", client, { secure: true });
+      Cookies.set("access-token", accessToken, { secure: true });
 
       const user = await login(uid, client, accessToken);
 
@@ -74,11 +66,15 @@ const Login = () => {
       Cookies.remove("access-token");
 
       if (!error.response) {
-        setServerError("通信エラーが発生しました。ネットワーク状況を確認してください。");
+        setServerError(
+          "通信エラーが発生しました。ネットワーク状況を確認してください。"
+        );
         return;
       }
 
-      setServerError("メールアドレスまたはパスワードが正しくありません");
+      setServerError(
+        "メールアドレスまたはパスワードが正しくありません"
+      );
     } finally {
       setLoading(false);
     }
@@ -88,13 +84,21 @@ const Login = () => {
     <div className="container">
       <div className="login-box">
         <div className="logo">
-          <Image src="/ロゴ.jpg" alt="er-finder ロゴ" width={170} height={40} priority />
+          <Image
+            src="/ロゴ.jpg"
+            alt="er-finder ロゴ"
+            width={170}
+            height={40}
+            priority
+          />
         </div>
+
         <h1>ログイン</h1>
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="input-group">
             <label htmlFor="email">メールアドレス</label>
+
             <input
               type="email"
               id="email"
@@ -103,11 +107,15 @@ const Login = () => {
               autoFocus
               {...register("email")}
             />
-            {errors.email && <p className="error">{errors.email.message}</p>}
+
+            {errors.email && (
+              <p className="error">{errors.email.message}</p>
+            )}
           </div>
 
           <div className="input-group">
             <label htmlFor="password">パスワード</label>
+
             <input
               type={showPassword ? "text" : "password"}
               id="password"
@@ -115,6 +123,7 @@ const Login = () => {
               autoComplete="current-password"
               {...register("password")}
             />
+
             <label className="show-password">
               <input
                 type="checkbox"
@@ -123,7 +132,10 @@ const Login = () => {
               />
               パスワードを表示
             </label>
-            {errors.password && <p className="error">{errors.password.message}</p>}
+
+            {errors.password && (
+              <p className="error">{errors.password.message}</p>
+            )}
           </div>
 
           {serverError && <p className="error">{serverError}</p>}
@@ -247,6 +259,7 @@ const Login = () => {
           .login-box {
             padding: 32px 24px;
           }
+
           h1 {
             font-size: 20px;
           }
