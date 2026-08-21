@@ -26,6 +26,8 @@ const Home: React.FC = () => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [showScrollTop, setShowScrollTop] = useState(false);
+
+  // 👇 追加：サイドボックスの開閉状態（スマホ用）
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const fetchHospitals = async () => {
@@ -99,7 +101,8 @@ const Home: React.FC = () => {
 
   return (
     <>
-      <Header onRefresh={handleRefresh} onMenuOpen={() => setIsSidebarOpen(true)} />
+      {/* 👇 開閉ボタン用の関数を渡す */}
+      <Header onRefresh={handleRefresh} onOpenSidebar={() => setIsSidebarOpen(true)} />
 
       <main className="page">
         <div className="content">
@@ -180,9 +183,7 @@ const Home: React.FC = () => {
 
         @media (max-width: 768px) {
           .content {
-            flex-direction: column;
             padding: 0px 16px;
-            gap: 20px;
           }
 
           .scrollTopBtn {
