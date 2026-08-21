@@ -126,8 +126,7 @@ const Home: React.FC = () => {
             selectedRegion={selectedRegion}
             setSelectedRegion={setSelectedRegion}
             notifications={notifications}
-            isOpen={isSidebarOpen}
-            onClose={() => setIsSidebarOpen(false)}
+            
           />
 
         </div>
