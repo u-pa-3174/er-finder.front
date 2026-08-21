@@ -26,10 +26,8 @@ const Home: React.FC = () => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // ==============================
-  // 病院データ取得（検索条件が変わったときだけ）
-  // ==============================
   const fetchHospitals = async () => {
     try {
       const data = await fetchHospitalsApi({
@@ -44,9 +42,6 @@ const Home: React.FC = () => {
     }
   };
 
-  // ==============================
-  // 通知データ取得（検索とは切り離す）
-  // ==============================
   const fetchNotifications = async () => {
     if (!isGeneralUser) return;
     try {
@@ -57,28 +52,23 @@ const Home: React.FC = () => {
     }
   };
 
-  // 更新ボタン用：両方まとめて呼ぶ
   const handleRefresh = () => {
     fetchHospitals();
     fetchNotifications();
   };
 
-  // 検索条件が変わったときは病院データだけ再取得
   useEffect(() => {
     fetchHospitals();
   }, [page, searchText, selectedRegion]);
 
-  // ログイン状態が変わったときだけ通知を取得
   useEffect(() => {
     fetchNotifications();
   }, [isGeneralUser]);
 
-  // 検索時はページを1に戻す
   useEffect(() => {
     setPage(1);
   }, [searchText, selectedRegion]);
 
-  // スクロール検知
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 400);
@@ -88,9 +78,6 @@ const Home: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // ==============================
-  // お気に入り切替
-  // ==============================
   const updateFavorites = async (
     hospitalId: number,
     isCurrentlyFavorited: boolean
@@ -112,7 +99,7 @@ const Home: React.FC = () => {
 
   return (
     <>
-      <Header onRefresh={handleRefresh} />
+      <Header onRefresh={handleRefresh} onMenuOpen={() => setIsSidebarOpen(true)} />
 
       <main className="page">
         <div className="content">
@@ -133,6 +120,8 @@ const Home: React.FC = () => {
             selectedRegion={selectedRegion}
             setSelectedRegion={setSelectedRegion}
             notifications={notifications}
+            isOpen={isSidebarOpen}
+            onClose={() => setIsSidebarOpen(false)}
           />
 
         </div>
