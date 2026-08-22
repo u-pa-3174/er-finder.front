@@ -39,57 +39,81 @@ const SideBox: React.FC<Props> = ({
   return (
     <aside className="side-box">
 
-      {!isLoggedIn && (
-        <>
-          <div className="info-section">
-            <div className="image">
-              <Image
-                src="/救急隊員の方へ.png"
-                alt="er-finder ロゴ"
-                width={170}
-                height={110}
-                priority
-                style={{ display: 'block', margin: '0 auto' }}
-              />
+      {/* ============================== */}
+      {/* PC版：画像あり + 通知あり */}
+      {/* ============================== */}
+      <div className="pc-only">
+        {!isLoggedIn && (
+          <>
+            <div className="info-section">
+              <div className="image">
+                <Image
+                  src="/救急隊員の方へ.png"
+                  alt="er-finder ロゴ"
+                  width={170}
+                  height={110}
+                  priority
+                  style={{ display: 'block', margin: '0 auto' }}
+                />
+              </div>
+              <p className="info-text">
+                新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
+              </p>
             </div>
-            <p className="info-text">
-              新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
-            </p>
-          </div>
 
-          <hr className="divider" />
+            <hr className="divider" />
 
-          <div className="info-section">
-            <div className="image">
-              <Image
-                src="/病院関係者の方へ.png"
-                alt="er-finder ロゴ"
-                width={170}
-                height={110}
-                priority
-                style={{ display: 'block', margin: '0 auto' }}
-              />
+            <div className="info-section">
+              <div className="image">
+                <Image
+                  src="/病院関係者の方へ.png"
+                  alt="er-finder ロゴ"
+                  width={170}
+                  height={110}
+                  priority
+                  style={{ display: 'block', margin: '0 auto' }}
+                />
+              </div>
+              <p className="info-text">
+                受け入れ情報の掲載を希望される病院様はこちら
+              </p>
             </div>
-            <p className="info-text">
-              受け入れ情報の掲載を希望される病院様はこちら
-            </p>
-          </div>
 
-          <hr className="divider" />
-        </>
-      )}
+            <hr className="divider" />
+          </>
+        )}
 
-      <div className="icon-title-wrapper">
-        <Image
-          src="/病院を探す.png"
-          alt="er-finder ロゴ"
-          width={160}
-          height={110}
-          priority
-          style={{ display: 'block', margin: '0 auto' }}
-        />
+        <div className="icon-title-wrapper">
+          <Image
+            src="/病院を探す.png"
+            alt="er-finder ロゴ"
+            width={160}
+            height={110}
+            priority
+            style={{ display: 'block', margin: '0 auto' }}
+          />
+        </div>
       </div>
 
+      {/* ============================== */}
+      {/* スマホ版：画像なし、テキストのみ */}
+      {/* ============================== */}
+      <div className="mobile-only">
+        {!isLoggedIn && (
+          <>
+            <p className="info-text-mobile">
+              新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
+            </p>
+            <p className="info-text-mobile">
+              受け入れ情報の掲載を希望される病院様はこちら
+            </p>
+          </>
+        )}
+      </div>
+
+      {/* ============================== */}
+      {/* 検索・地域検索：共通（PC・スマホ両方） */}
+      {/* ============================== */}
       <div className="search-frame">
         <h3 className="search-title">フリーワードで探す</h3>
         <input
@@ -127,26 +151,31 @@ const SideBox: React.FC<Props> = ({
         </p>
       </div>
 
-      {isGeneralUser && (
-        <div className="notification-box">
-          <h3 className="notification-title">🔔 通知</h3>
+      {/* ============================== */}
+      {/* 通知：PCのみ */}
+      {/* ============================== */}
+      <div className="pc-only">
+        {isGeneralUser && (
+          <div className="notification-box">
+            <h3 className="notification-title">🔔 通知</h3>
 
-          {notifications.length === 0 ? (
-            <p className="no-notification">通知はありません</p>
-          ) : (
-            notifications.map((n) => (
-              <div key={n.id} className="notification-item">
-                <span className="notification-time">
-                  {formatDate(n.created_at)}
-                </span>
-                <span className="notification-message">
-                  {n.message}
-                </span>
-              </div>
-            ))
-          )}
-        </div>
-      )}
+            {notifications.length === 0 ? (
+              <p className="no-notification">通知はありません</p>
+            ) : (
+              notifications.map((n) => (
+                <div key={n.id} className="notification-item">
+                  <span className="notification-time">
+                    {formatDate(n.created_at)}
+                  </span>
+                  <span className="notification-message">
+                    {n.message}
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+      </div>
 
       <style jsx>{`
         .side-box {
@@ -154,6 +183,14 @@ const SideBox: React.FC<Props> = ({
           background-color: #ffffff;
           border: 1px solid #ccc;
           height: fit-content;
+        }
+
+        .pc-only {
+          display: block;
+        }
+
+        .mobile-only {
+          display: none;
         }
 
         .info-section {
@@ -169,6 +206,16 @@ const SideBox: React.FC<Props> = ({
           line-height: 1.6;
           margin: 13px 10px;
           color: #666;
+        }
+
+        .info-text-mobile {
+          font-size: 13px;
+          line-height: 1.6;
+          margin: 12px 16px;
+          color: #666;
+          text-align: center;
+          padding-bottom: 12px;
+          border-bottom: 1px dashed #ccc;
         }
 
         .divider {
@@ -271,6 +318,21 @@ const SideBox: React.FC<Props> = ({
           color: #999;
           text-align: center;
           padding: 16px 0;
+        }
+
+        @media (max-width: 768px) {
+          .side-box {
+            width: 100%;
+            order: -1;
+          }
+
+          .pc-only {
+            display: none;
+          }
+
+          .mobile-only {
+            display: block;
+          }
         }
       `}</style>
     </aside>
