@@ -27,9 +27,6 @@ const Home: React.FC = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  // 👇 追加：サイドボックスの開閉状態（スマホ用）
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
   const fetchHospitals = async () => {
     try {
       const data = await fetchHospitalsApi({
@@ -101,11 +98,7 @@ const Home: React.FC = () => {
 
   return (
     <>
-      {/* 👇 開閉ボタン用の関数を渡す */}
-      <Header
-  onRefresh={handleRefresh}
-  notifications={notifications}
-/>
+      <Header onRefresh={handleRefresh} notifications={notifications} />
 
       <main className="page">
         <div className="content">
@@ -126,7 +119,6 @@ const Home: React.FC = () => {
             selectedRegion={selectedRegion}
             setSelectedRegion={setSelectedRegion}
             notifications={notifications}
-            
           />
 
         </div>
@@ -185,6 +177,7 @@ const Home: React.FC = () => {
 
         @media (max-width: 768px) {
           .content {
+            flex-direction: column;
             padding: 0px 16px;
           }
 
