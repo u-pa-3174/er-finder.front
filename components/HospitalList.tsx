@@ -1,10 +1,7 @@
 import Link from 'next/link';
-import { LuMapPinned } from "react-icons/lu";
-import { FaPhone } from "react-icons/fa6";
-import { LuMessageSquareText } from "react-icons/lu";
-import { FaStar } from "react-icons/fa";
-import { FaAmbulance } from "react-icons/fa";
-import Image from "next/image";
+import { LuMapPinned, LuMessageSquareText } from 'react-icons/lu';
+import { FaPhone, FaStar, FaAmbulance } from 'react-icons/fa';
+import Image from 'next/image';
 
 interface Hospital {
   id: number;
@@ -24,7 +21,6 @@ interface Props {
   isLoggedIn: boolean;
   updateFavorites: (id: number, isFavorited: boolean) => void;
   selectedRegion: string;
-
   page: number;
   totalPages: number;
   setPage: (page: number) => void;
@@ -37,10 +33,8 @@ const HospitalList: React.FC<Props> = ({
   selectedRegion,
   page,
   totalPages,
-  setPage
+  setPage,
 }) => {
-
-  // ページ番号生成
   const getPageNumbers = () => {
     const delta = 2;
     const pages: (number | string)[] = [];
@@ -48,7 +42,7 @@ const HospitalList: React.FC<Props> = ({
     pages.push(1);
 
     if (page - delta > 2) {
-      pages.push("...");
+      pages.push('...');
     }
 
     for (
@@ -60,7 +54,7 @@ const HospitalList: React.FC<Props> = ({
     }
 
     if (page + delta < totalPages - 1) {
-      pages.push("...");
+      pages.push('...');
     }
 
     if (totalPages > 1) {
@@ -79,7 +73,10 @@ const HospitalList: React.FC<Props> = ({
           </span>
           の救急病院
         </h1>
-        <p className="list-count">{hospitals.length}件を表示</p>
+
+        <p className="list-count">
+          {hospitals.length}件を表示
+        </p>
       </div>
 
       <hr className="divider" />
@@ -87,7 +84,6 @@ const HospitalList: React.FC<Props> = ({
       <ul>
         {hospitals.map((hospital) => (
           <li key={hospital.id} className="hospital-item">
-
             <div className="hospital-header">
               <h3>
                 <Link href={`/${hospital.hospital_id}/edit`}>
@@ -97,12 +93,21 @@ const HospitalList: React.FC<Props> = ({
 
               {isLoggedIn && (
                 <button
-                  onClick={() => updateFavorites(hospital.id, hospital.is_favorited)}
+                  onClick={() =>
+                    updateFavorites(
+                      hospital.id,
+                      hospital.is_favorited
+                    )
+                  }
                   className="favorite-btn"
                 >
                   <FaStar
                     className="star"
-                    color={hospital.is_favorited ? "#f5a623" : "#ccc"}
+                    color={
+                      hospital.is_favorited
+                        ? '#f5a623'
+                        : '#ccc'
+                    }
                   />
                 </button>
               )}
@@ -110,7 +115,7 @@ const HospitalList: React.FC<Props> = ({
 
             <div
               className={`hospital-info-group ${
-                !hospital.image_url ? "no-image" : ""
+                !hospital.image_url ? 'no-image' : ''
               }`}
             >
               {hospital.image_url && (
@@ -125,33 +130,48 @@ const HospitalList: React.FC<Props> = ({
 
               <div className="hospital-details">
                 <p className="info">
-                  <LuMapPinned className="icon" size={20} color="#484a4bab" />
-                  <span>住所:</span> {hospital.address}
-                </p>
-
-                <p className="info">
-                  <FaPhone className="phone-icon" 
-                  size={17} 
-                  color="#717374" 
-                  style={{ marginTop: "3px", marginLeft: "3px", flexShrink: 0 }}
+                  <LuMapPinned
+                    className="icon"
+                    size={20}
+                    color="#484a4bab"
                   />
-                  <span>電話番号:</span>{hospital.phone_number}
+                  <span>住所:</span>
+                  {hospital.address}
                 </p>
 
                 <p className="info">
-                  <FaAmbulance className="icon" size={22} color="#717374"/>
-                  <span>緊急搬送の可否:</span> {hospital.emergency_transport ? '可' : '不可'}
-                </p>
-
-                <p className="info">
-                  <LuMessageSquareText className="message-icon" 
-                  size={22}
-                  color="#717374"
-                  style={{ marginTop: "4px",  flexShrink: 0 }}
+                  <FaPhone
+                    className="phone-icon"
+                    size={17}
+                    color="#717374"
                   />
+                  <span>電話番号:</span>
+                  {hospital.phone_number}
+                </p>
+
+                <p className="info">
+                  <FaAmbulance
+                    className="icon"
+                    size={22}
+                    color="#717374"
+                  />
+                  <span>緊急搬送の可否:</span>
+                  {hospital.emergency_transport
+                    ? '可'
+                    : '不可'}
+                </p>
+
+                <p className="info">
+                  <LuMessageSquareText
+                    className="message-icon"
+                    size={22}
+                    color="#717374"
+                  />
+                  <span>
                     病院からのメッセージ
                     <br />
                     {hospital.message}
+                  </span>
                 </p>
               </div>
             </div>
@@ -161,9 +181,7 @@ const HospitalList: React.FC<Props> = ({
         ))}
       </ul>
 
-      {/* ページネーション */}
       <div className="pagination">
-
         <button
           onClick={() => setPage(page - 1)}
           disabled={page === 1}
@@ -172,13 +190,15 @@ const HospitalList: React.FC<Props> = ({
         </button>
 
         {getPageNumbers().map((p, i) =>
-          p === "..." ? (
-            <span key={i} className="dots">...</span>
+          p === '...' ? (
+            <span key={i} className="dots">
+              ...
+            </span>
           ) : (
             <button
               key={p}
               onClick={() => setPage(Number(p))}
-              className={page === p ? "active" : ""}
+              className={page === p ? 'active' : ''}
             >
               {p}
             </button>
@@ -191,7 +211,6 @@ const HospitalList: React.FC<Props> = ({
         >
           次へ
         </button>
-
       </div>
 
       <style jsx>{`
@@ -285,18 +304,19 @@ const HospitalList: React.FC<Props> = ({
           font-weight: 400;
         }
 
-        .span {
-          margin-right: 5px;
-        }
-
         .icon {
           margin-top: 5px;
           flex-shrink: 0;
         }
-        
+
         .phone-icon {
           margin-top: 4px;
           margin-left: 3px;
+          flex-shrink: 0;
+        }
+
+        .message-icon {
+          margin-top: 4px;
           flex-shrink: 0;
         }
 
@@ -321,7 +341,6 @@ const HospitalList: React.FC<Props> = ({
           transform: scale(1.2);
         }
 
-        /* ページネーション */
         .pagination {
           display: flex;
           justify-content: center;
@@ -349,6 +368,49 @@ const HospitalList: React.FC<Props> = ({
 
         .dots {
           padding: 0 6px;
+        }
+
+        @media (max-width: 768px) {
+          .title-content {
+            margin-left: 12px;
+          }
+
+          .list-title {
+            font-size: 20px;
+          }
+
+          .divider {
+            margin: 12px;
+          }
+
+          .hospital-item {
+            margin-left: 12px;
+            margin-right: 12px;
+          }
+
+          .hospital-info-group {
+            flex-direction: column;
+            gap: 12px;
+          }
+
+          .hospital-info-group.no-image {
+            margin-left: 0;
+          }
+
+          .hospital-image {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+          }
+
+          .star {
+            font-size: 40px;
+          }
+
+          .pagination button {
+            padding: 4px 8px;
+            font-size: 13px;
+          }
         }
       `}</style>
     </div>
