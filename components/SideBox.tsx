@@ -23,11 +23,11 @@ const SideBox: React.FC<Props> = ({
   setSelectedRegion,
   notifications,
 }) => {
-
   const { isLoggedIn, isGeneralUser } = useAuth();
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
+
     return date.toLocaleString("ja-JP", {
       month: "2-digit",
       day: "2-digit",
@@ -38,10 +38,7 @@ const SideBox: React.FC<Props> = ({
 
   return (
     <aside className="side-box">
-
-      {/* ============================== */}
-      {/* PC版：画像あり + 通知あり */}
-      {/* ============================== */}
+      {/* PC版：画像あり */}
       <div className="pc-only">
         {!isLoggedIn && (
           <>
@@ -49,13 +46,14 @@ const SideBox: React.FC<Props> = ({
               <div className="image">
                 <Image
                   src="/救急隊員の方へ.png"
-                  alt="er-finder ロゴ"
+                  alt="救急隊員の方へ"
                   width={170}
                   height={110}
                   priority
-                  style={{ display: 'block', margin: '0 auto' }}
+                  style={{ display: "block", margin: "0 auto" }}
                 />
               </div>
+
               <p className="info-text">
                 新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
               </p>
@@ -67,13 +65,14 @@ const SideBox: React.FC<Props> = ({
               <div className="image">
                 <Image
                   src="/病院関係者の方へ.png"
-                  alt="er-finder ロゴ"
+                  alt="病院関係者の方へ"
                   width={170}
                   height={110}
                   priority
-                  style={{ display: 'block', margin: '0 auto' }}
+                  style={{ display: "block", margin: "0 auto" }}
                 />
               </div>
+
               <p className="info-text">
                 受け入れ情報の掲載を希望される病院様はこちら
               </p>
@@ -86,36 +85,54 @@ const SideBox: React.FC<Props> = ({
         <div className="icon-title-wrapper">
           <Image
             src="/病院を探す.png"
-            alt="er-finder ロゴ"
+            alt="病院を探す"
             width={160}
             height={110}
             priority
-            style={{ display: 'block', margin: '0 auto' }}
+            style={{ display: "block", margin: "0 auto" }}
           />
         </div>
       </div>
 
-      {/* ============================== */}
-      {/* スマホ版：画像なし、テキストのみ */}
-      {/* ============================== */}
+      {/* スマホ版：画像なし */}
       <div className="mobile-only">
         {!isLoggedIn && (
           <>
-            <p className="info-text-mobile">
-              新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
-            </p>
-            <p className="info-text-mobile">
-              受け入れ情報の掲載を希望される病院様はこちら
-            </p>
+            <div className="info-block-mobile">
+              <p className="info-title-mobile">救急隊員の方へ</p>
+
+              <p className="info-text-mobile">
+                新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
+              </p>
+            </div>
+
+              <hr className="dashed-divider" />
+              
+            <div className="info-block-mobile">
+              <p className="info-title-mobile">病院関係者の方へ</p>
+
+              <p className="info-text-mobile">
+                受け入れ情報の掲載を希望される病院様はこちら
+              </p>
+            </div>
           </>
         )}
+
+        <hr className="divider" />
+
+        <p className="info-title-mobile search-heading">
+          病院を探す
+        </p>
+
+        <hr className="dashed-divider" />
       </div>
 
-      {/* ============================== */}
-      {/* 検索・地域検索：共通（PC・スマホ両方） */}
-      {/* ============================== */}
+      {/* フリーワード検索 */}
       <div className="search-frame">
-        <h3 className="search-title">フリーワードで探す</h3>
+        <h3 className="search-title">
+          フリーワードで探す
+        </h3>
+
         <input
           type="text"
           className="search-bar"
@@ -125,8 +142,12 @@ const SideBox: React.FC<Props> = ({
         />
       </div>
 
+      {/* 地域検索 */}
       <div className="search-frame">
-        <h3 className="search-title">地域から探す</h3>
+        <h3 className="search-title">
+          地域から探す
+        </h3>
+
         <select
           value={selectedRegion}
           onChange={(e) => setSelectedRegion(e.target.value)}
@@ -139,6 +160,7 @@ const SideBox: React.FC<Props> = ({
         </select>
       </div>
 
+      {/* クリア */}
       <div className="search-frame clear-frame">
         <p
           className="clear-text"
@@ -151,24 +173,30 @@ const SideBox: React.FC<Props> = ({
         </p>
       </div>
 
-      {/* ============================== */}
       {/* 通知：PCのみ */}
-      {/* ============================== */}
       <div className="pc-only">
         {isGeneralUser && (
           <div className="notification-box">
-            <h3 className="notification-title">🔔 通知</h3>
+            <h3 className="notification-title">
+              🔔 通知
+            </h3>
 
             {notifications.length === 0 ? (
-              <p className="no-notification">通知はありません</p>
+              <p className="no-notification">
+                通知はありません
+              </p>
             ) : (
-              notifications.map((n) => (
-                <div key={n.id} className="notification-item">
+              notifications.map((notification) => (
+                <div
+                  key={notification.id}
+                  className="notification-item"
+                >
                   <span className="notification-time">
-                    {formatDate(n.created_at)}
+                    {formatDate(notification.created_at)}
                   </span>
+
                   <span className="notification-message">
-                    {n.message}
+                    {notification.message}
                   </span>
                 </div>
               ))
@@ -208,14 +236,28 @@ const SideBox: React.FC<Props> = ({
           color: #666;
         }
 
+        .info-block-mobile {
+          padding: 12px 16px;
+        }
+
+        .info-title-mobile {
+          font-size: 14px;
+          font-weight: bold;
+          color: #33a9ee;
+          margin: 0 0 6px 0;
+          text-align: center;
+        }
+
         .info-text-mobile {
           font-size: 13px;
           line-height: 1.6;
-          margin: 12px 16px;
           color: #666;
+          margin: 0;
           text-align: center;
-          padding-bottom: 12px;
-          border-bottom: 1px dashed #ccc;
+        }
+
+        .search-heading {
+          margin: 12px 0 0 0;
         }
 
         .divider {
@@ -224,9 +266,15 @@ const SideBox: React.FC<Props> = ({
           margin: 0;
         }
 
+        .dashed-divider {
+          border: none;
+          border-top: 1px dashed #ccc;
+          margin: 8px 0 0 0;
+        }
+
         .icon-title-wrapper {
           text-align: center;
-          padding: 12px 0 12px 0;
+          padding: 12px 0;
           border-bottom: 1px dashed #ccc;
           line-height: 0;
         }
