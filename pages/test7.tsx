@@ -34,6 +34,7 @@ const Home: React.FC = () => {
         name: searchText,
         region: selectedRegion,
       });
+
       setHospitals(data.hospitals);
       setTotalPages(data.total_pages);
     } catch (error) {
@@ -43,6 +44,7 @@ const Home: React.FC = () => {
 
   const fetchNotifications = async () => {
     if (!isGeneralUser) return;
+
     try {
       const notificationData = await fetchNotificationsApi();
       setNotifications(notificationData);
@@ -74,7 +76,10 @@ const Home: React.FC = () => {
     };
 
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const updateFavorites = async (
@@ -82,12 +87,18 @@ const Home: React.FC = () => {
     isCurrentlyFavorited: boolean
   ) => {
     try {
-      await toggleFavoriteApi(hospitalId, isCurrentlyFavorited);
+      await toggleFavoriteApi(
+        hospitalId,
+        isCurrentlyFavorited
+      );
 
       setHospitals((prev) =>
         prev.map((h) =>
           h.id === hospitalId
-            ? { ...h, is_favorited: !isCurrentlyFavorited }
+            ? {
+                ...h,
+                is_favorited: !isCurrentlyFavorited,
+              }
             : h
         )
       );
@@ -98,7 +109,10 @@ const Home: React.FC = () => {
 
   return (
     <>
-      <Header onRefresh={handleRefresh} notifications={notifications} />
+      <Header
+        onRefresh={handleRefresh}
+        notifications={notifications}
+      />
 
       <main className="page">
         <div className="content">
@@ -128,7 +142,12 @@ const Home: React.FC = () => {
 
       {showScrollTop && (
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            })
+          }
           className="scrollTopBtn"
         >
           <VscArrowCircleUp />
