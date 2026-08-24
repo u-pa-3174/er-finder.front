@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRouter } from "next/router";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -23,6 +24,7 @@ interface Props {
 }
 
 const Header = ({ onRefresh, notifications = [] }: Props) => {
+  const router = useRouter();
   const { isLoggedIn, currentUser, isGeneralUser, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -69,61 +71,49 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
       <nav className="nav">
         {onRefresh && (
           <button className="button" onClick={onRefresh}>
-            <IoRefreshOutline
-              style={{ fontSize: "60px", color: "blue" }}
-            />
+            <IoRefreshOutline style={{ fontSize: "60px", color: "blue" }} />
             <span>更新</span>
           </button>
         )}
 
         {isLoggedIn && hasHospital && (
-          <Link
-            href={`/hospitals/${currentUser.hospital_id}/edit`}
+          <button
             className="button"
+            onClick={() =>
+              router.push(`/hospitals/${currentUser.hospital_id}/edit`)
+            }
           >
-            <FaHospitalSymbol
-              style={{ fontSize: "60px", color: "blue" }}
-            />
+            <FaHospitalSymbol style={{ fontSize: "60px", color: "blue" }} />
             <span>自分の病院</span>
-          </Link>
+          </button>
         )}
 
         {isLoggedIn && !hasHospital && (
-          <Link
-            href="/favorites"
+          <button
             className="button"
-            style={{ textDecoration: "none" }}
+            onClick={() => router.push("/favorites")}
           >
-            <FaHospitalSymbol
-              style={{ fontSize: "60px", color: "blue" }}
-            />
+            <FaHospitalSymbol style={{ fontSize: "60px", color: "blue" }} />
             <span>お気に入り</span>
-          </Link>
+          </button>
         )}
 
-        <Link
-          href="/"
-          className="button"
-          style={{ textDecoration: "none" }}
-        >
-          <IoHomeOutline
-            style={{ fontSize: "60px", color: "blue" }}
-          />
+        <button className="button" onClick={() => router.push("/")}>
+          <IoHomeOutline style={{ fontSize: "60px", color: "blue" }} />
           <span>ホーム</span>
-        </Link>
+        </button>
 
         {!isLoggedIn ? (
-          <Link href="/login6" className="button">
-            <IoIosLogIn
-              style={{ fontSize: "60px", color: "blue" }}
-            />
+          <button
+            className="button"
+            onClick={() => router.push("/login6")}
+          >
+            <IoIosLogIn style={{ fontSize: "60px", color: "blue" }} />
             <span>ログイン</span>
-          </Link>
+          </button>
         ) : (
           <button className="button" onClick={logout}>
-            <IoIosLogOut
-              style={{ fontSize: "60px", color: "blue" }}
-            />
+            <IoIosLogOut style={{ fontSize: "60px", color: "blue" }} />
             <span>ログアウト</span>
           </button>
         )}
@@ -223,9 +213,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             <h3 className="notification-title">🔔 通知</h3>
 
             {notifications.length === 0 ? (
-              <p className="no-notification">
-                通知はありません
-              </p>
+              <p className="no-notification">通知はありません</p>
             ) : (
               notifications.map((n) => (
                 <div
@@ -311,7 +299,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           display: flex;
           flex-direction: column;
           align-items: center;
-          text-decoration: none;
         }
 
         .button:hover {
@@ -319,7 +306,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           cursor: pointer;
         }
 
-        /* ハンバーガーボタン：PCでは隠す */
         .menu-toggle {
           display: none;
           background: none;
@@ -350,17 +336,14 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             display: none;
           }
 
-          /* PC用ナビを隠す */
           .nav {
             display: none;
           }
 
-          /* ハンバーガーボタンを表示 */
           .menu-toggle {
             display: block;
           }
 
-          /* オーバーレイ */
           .overlay {
             display: block;
             position: fixed;
@@ -372,7 +355,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             z-index: 1900;
           }
 
-          /* スマホ用メニュー本体 */
           .mobile-menu {
             display: block;
             position: fixed;
