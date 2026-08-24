@@ -1,7 +1,11 @@
+import { useRef } from 'react';
 import Link from 'next/link';
-import { LuMapPinned, LuMessageSquareText } from 'react-icons/lu';
-import { FaPhone, FaStar, FaAmbulance } from 'react-icons/fa';
-import Image from 'next/image';
+import { LuMapPinned } from "react-icons/lu";
+import { FaPhone } from "react-icons/fa6";
+import { LuMessageSquareText } from "react-icons/lu";
+import { FaStar } from "react-icons/fa";
+import { FaAmbulance } from "react-icons/fa";
+import Image from "next/image";
 
 interface Hospital {
   id: number;
@@ -21,6 +25,7 @@ interface Props {
   isLoggedIn: boolean;
   updateFavorites: (id: number, isFavorited: boolean) => void;
   selectedRegion: string;
+
   page: number;
   totalPages: number;
   setPage: (page: number) => void;
@@ -33,8 +38,19 @@ const HospitalList: React.FC<Props> = ({
   selectedRegion,
   page,
   totalPages,
-  setPage,
+  setPage
 }) => {
+
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    topRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  };
+
   const getPageNumbers = () => {
     const delta = 2;
     const pages: (number | string)[] = [];
@@ -42,7 +58,7 @@ const HospitalList: React.FC<Props> = ({
     pages.push(1);
 
     if (page - delta > 2) {
-      pages.push('...');
+      pages.push("...");
     }
 
     for (
@@ -54,7 +70,7 @@ const HospitalList: React.FC<Props> = ({
     }
 
     if (page + delta < totalPages - 1) {
-      pages.push('...');
+      pages.push("...");
     }
 
     if (totalPages > 1) {
@@ -65,7 +81,7 @@ const HospitalList: React.FC<Props> = ({
   };
 
   return (
-    <div className="hospital-box">
+    <div className="hospital-box" ref={topRef}>
       <div className="title-content">
         <h1 className="list-title">
           <span className="region-text">
@@ -84,6 +100,7 @@ const HospitalList: React.FC<Props> = ({
       <ul>
         {hospitals.map((hospital) => (
           <li key={hospital.id} className="hospital-item">
+
             <div className="hospital-header">
               <h3>
                 <Link href={`/${hospital.hospital_id}/edit`}>
@@ -105,8 +122,8 @@ const HospitalList: React.FC<Props> = ({
                     className="star"
                     color={
                       hospital.is_favorited
-                        ? '#f5a623'
-                        : '#ccc'
+                        ? "#f5a623"
+                        : "#ccc"
                     }
                   />
                 </button>
@@ -115,7 +132,7 @@ const HospitalList: React.FC<Props> = ({
 
             <div
               className={`hospital-info-group ${
-                !hospital.image_url ? 'no-image' : ''
+                !hospital.image_url ? "no-image" : ""
               }`}
             >
               {hospital.image_url && (
@@ -129,6 +146,7 @@ const HospitalList: React.FC<Props> = ({
               )}
 
               <div className="hospital-details">
+
                 <p className="info">
                   <LuMapPinned
                     className="icon"
@@ -144,6 +162,11 @@ const HospitalList: React.FC<Props> = ({
                     className="phone-icon"
                     size={17}
                     color="#717374"
+                    style={{
+                      marginTop: "3px",
+                      marginLeft: "3px",
+                      flexShrink: 0
+                    }}
                   />
                   <span>電話番号:</span>
                   {hospital.phone_number}
@@ -166,13 +189,16 @@ const HospitalList: React.FC<Props> = ({
                     className="message-icon"
                     size={22}
                     color="#717374"
+                    style={{
+                      marginTop: "4px",
+                      flexShrink: 0
+                    }}
                   />
-                  <span>
-                    病院からのメッセージ
-                    <br />
-                    {hospital.message}
-                  </span>
+                  病院からのメッセージ
+                  <br />
+                  {hospital.message}
                 </p>
+
               </div>
             </div>
 
@@ -182,23 +208,33 @@ const HospitalList: React.FC<Props> = ({
       </ul>
 
       <div className="pagination">
+
         <button
-          onClick={() => setPage(page - 1)}
+          onClick={() => handlePageChange(page - 1)}
           disabled={page === 1}
         >
           前へ
         </button>
 
         {getPageNumbers().map((p, i) =>
-          p === '...' ? (
-            <span key={i} className="dots">
+          p === "..." ? (
+            <span
+              key={i}
+              className="dots"
+            >
               ...
             </span>
           ) : (
             <button
               key={p}
-              onClick={() => setPage(Number(p))}
-              className={page === p ? 'active' : ''}
+              onClick={() =>
+                handlePageChange(Number(p))
+              }
+              className={
+                page === p
+                  ? "active"
+                  : ""
+              }
             >
               {p}
             </button>
@@ -206,11 +242,12 @@ const HospitalList: React.FC<Props> = ({
         )}
 
         <button
-          onClick={() => setPage(page + 1)}
+          onClick={() => handlePageChange(page + 1)}
           disabled={page === totalPages}
         >
           次へ
         </button>
+
       </div>
 
       <style jsx>{`
@@ -304,6 +341,10 @@ const HospitalList: React.FC<Props> = ({
           font-weight: 400;
         }
 
+        .span {
+          margin-right: 5px;
+        }
+
         .icon {
           margin-top: 5px;
           flex-shrink: 0;
@@ -312,11 +353,6 @@ const HospitalList: React.FC<Props> = ({
         .phone-icon {
           margin-top: 4px;
           margin-left: 3px;
-          flex-shrink: 0;
-        }
-
-        .message-icon {
-          margin-top: 4px;
           flex-shrink: 0;
         }
 
