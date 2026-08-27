@@ -142,6 +142,29 @@ export const forgotPasswordApi = async (
   return await api.post("/auth/password", data);
 };
 
+export const resetPasswordApi = async (data: {
+  password: string;
+  password_confirmation: string;
+  token: string;
+  uid: string;
+  client: string;
+}) => {
+  return await api.put(
+    '/auth/password',
+    {
+      password: data.password,
+      password_confirmation: data.password_confirmation,
+    },
+    {
+      headers: {
+        'access-token': data.token,
+        'uid': data.uid,
+        'client': data.client,
+      },
+    }
+  );
+};
+
 // ==============================
 // ログインユーザーAPI
 // ==============================
@@ -194,7 +217,8 @@ export const fetchNotificationsApi = async (): Promise<Notification[]> => {
 
 // ==============================
 // お気に入りAPI
-// ==============================
+// ==========================
+// ====
 export const toggleFavoriteApi = async (
   hospitalId: number,
   isFavorited: boolean
