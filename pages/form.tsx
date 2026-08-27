@@ -50,36 +50,59 @@ export default function RegisterForm() {
 
   return (
     <div className="page">
+
       <div className="intro-section">
-        <h2>救急搬送の受け入れ情報の掲載を希望される病院様へ</h2>
 
-        <p className="intro-lead">
-          以下の流れでご登録いただけます。
-        </p>
+        <div className="title">
+          <h1>救急搬送の受け入れ情報の掲載を希望される病院様へ</h1>
+        </div>
 
-        <ol className="steps">
-          <li>
-            <span className="step-number">Step 1</span>
-            仮登録フォームの各項目をご入力のうえ送信してください
-          </li>
+        <div className="text-center-block">
 
-          <li>
-            <span className="step-number">Step 2</span>
-            なりすまし防止のため、ご入力いただいた情報をもとに、担当者よりご本人確認のご連絡をいたします
-          </li>
+          <p className="intro-lead">
+            以下の流れでご登録いただけます。
+          </p>
 
-          <li>
-            <span className="step-number">Step 3</span>
-            本人確認が完了次第、アカウントを発行いたします。パスワード設定用のメールをお送りしますので、そちらからパスワードをご設定ください
-          </li>
-        </ol>
+          <ol className="steps">
+
+            <li>
+              <span className="step-number">Step 1</span>
+              <span>
+                仮登録フォームの各項目をご入力のうえ送信してください
+              </span>
+            </li>
+
+            <li>
+              <span className="step-number">Step 2</span>
+              <span>
+                なりすまし防止のため、ご入力いただいた情報をもとに、担当者よりご本人確認のご連絡をいたします
+              </span>
+            </li>
+
+            <li>
+              <span className="step-number">Step 3</span>
+              <span>
+                本人確認が完了次第、アカウントを発行いたします。パスワード設定用のメールをお送りしますので、そちらからパスワードをご設定ください
+              </span>
+            </li>
+
+          </ol>
+
+        </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="register-form">
-        <h3 className="form-title">病院仮登録フォーム</h3>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="register-form-box"
+      >
+
+        <h3 className="form-title">
+          病院仮登録フォーム
+        </h3>
 
         <label>
           病院名 *
+
           <input
             type="text"
             {...register("hospital_name")}
@@ -94,9 +117,10 @@ export default function RegisterForm() {
 
         <label>
           所在地（市区町村） *
+
           <input
             type="text"
-            placeholder="例：福島市〇〇町"
+            placeholder="例：福島市〇〇町1-2-3"
             {...register("location")}
           />
 
@@ -109,6 +133,7 @@ export default function RegisterForm() {
 
         <label>
           登録用メールアドレス *
+
           <input
             type="email"
             {...register("email")}
@@ -127,31 +152,39 @@ export default function RegisterForm() {
         >
           {isSubmitting ? "送信中…" : "送信する"}
         </button>
+
       </form>
 
       <style jsx>{`
+
         .page {
           background-color: #f6f6f6;
-          padding: 60px 20px;
+          padding-top: 60px;
+          padding-bottom: 60px;
         }
 
         .intro-section {
-          max-width: 480px;
+          max-width: 600px;
           margin: 0 auto 40px;
+        }
+
+        .text-center-block {
           text-align: center;
         }
 
-        .intro-section h2 {
-          font-size: 18px;
-          color: #111;
-          margin-bottom: 8px;
+        .title {
+          font-size: 15px;
+          margin: 0 auto 8px;
           line-height: 1.5;
+          color: #2c7be5;
+          max-width: 550px;
         }
 
         .intro-lead {
-          font-size: 13px;
+          font-size: 14px;
           color: #666;
-          margin-bottom: 20px;
+          margin-top: 20px;
+          margin-bottom: 10px;
         }
 
         .steps {
@@ -160,8 +193,7 @@ export default function RegisterForm() {
           margin: 0;
           text-align: left;
           background: #fff;
-          border-radius: 8px;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+          max-width: 600px;
         }
 
         .steps li {
@@ -169,7 +201,7 @@ export default function RegisterForm() {
           gap: 12px;
           padding: 16px 20px;
           border-bottom: 1px dashed #ccc;
-          font-size: 14px;
+          font-size: 18px;
           color: #333;
           line-height: 1.7;
         }
@@ -184,24 +216,24 @@ export default function RegisterForm() {
           color: #2c7be5;
         }
 
-        .register-form {
+        .register-form-box {
           background: #fff;
           width: 100%;
-          max-width: 480px;
+          max-width: 500px;
           margin: 0 auto;
           padding: 40px;
-          border-radius: 8px;
-          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+          box-sizing: border-box;
           border-top: 4px solid #2c7be5;
+          border-bottom: 4px solid #2c7be5;
           display: flex;
           flex-direction: column;
           gap: 20px;
         }
 
         .form-title {
-          font-size: 18px;
+          font-size: 24px;
           font-weight: 500;
-          color: #111;
+          color: #2c7be5;
           text-align: center;
           margin: 0 0 4px 0;
         }
@@ -215,6 +247,8 @@ export default function RegisterForm() {
         }
 
         input {
+          width: 100%;
+          box-sizing: border-box;
           padding: 12px 10px;
           border: 1px solid #ccc;
           border-radius: 4px;
@@ -256,39 +290,84 @@ export default function RegisterForm() {
           margin: 0;
         }
 
+        /* ========================= */
+        /* スマホ */
+        /* ========================= */
+
         @media (max-width: 600px) {
+
           .page {
-            padding: 32px 16px;
+            padding: 32px 16px 40px;
           }
 
           .intro-section {
+            width: 100%;
             margin-bottom: 28px;
           }
 
-          .intro-section h2 {
-            font-size: 16px;
+          .title {
+            width: 100%;
+            max-width: 100%;
+            font-size: 14px;
+            text-align: center;
+          }
+
+          .title h1 {
+            margin: 0;
+            line-height: 1.6;
           }
 
           .intro-lead {
-            font-size: 12px;
+            font-size: 13px;
+            margin-top: 18px;
+            margin-bottom: 10px;
+          }
+
+          .steps {
+            width: 100%;
           }
 
           .steps li {
-            padding: 14px 16px;
-            font-size: 13px;
             gap: 10px;
+            padding: 14px 12px;
+            font-size: 14px;
+            line-height: 1.7;
           }
 
-          .register-form {
+          .step-number {
+            font-size: 13px;
+          }
+
+          .register-form-box {
+            width: 100%;
+            max-width: 500px;
             padding: 28px 20px;
             gap: 16px;
           }
 
           .form-title {
+            font-size: 20px;
+            margin-bottom: 4px;
+          }
+
+          label {
+            font-size: 14px;
+          }
+
+          input {
+            padding: 11px 10px;
             font-size: 16px;
           }
+
+          button {
+            padding: 12px;
+            font-size: 15px;
+          }
+
         }
+
       `}</style>
+
     </div>
   );
 }
