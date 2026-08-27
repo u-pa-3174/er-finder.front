@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -61,7 +62,9 @@ const ResetPassword = () => {
       );
       setIsError(false);
 
-      setTimeout(() => router.push('/login'), 2000);
+      setTimeout(() => {
+        router.push('/login');
+      }, 2000);
     } catch (error) {
       setMessage(
         'パスワードの変更に失敗しました。もう一度お試しください。'
@@ -72,15 +75,19 @@ const ResetPassword = () => {
 
   return (
     <div className="container">
-      <div className="box">
+      <div className="login-box">
 
         <div className="logo">
-          ER-Finder
+          <Image
+            src="/ロゴ.jpg"
+            alt="er-finder ロゴ"
+            width={170}
+            height={40}
+            priority
+          />
         </div>
 
-        <h1>
-          パスワード再設定
-        </h1>
+        <h1>パスワード再設定</h1>
 
         <form onSubmit={handleSubmit(onSubmit)}>
 
@@ -97,7 +104,7 @@ const ResetPassword = () => {
             />
 
             {errors.password && (
-              <p className="error-message">
+              <p className="error">
                 {errors.password.message}
               </p>
             )}
@@ -116,7 +123,7 @@ const ResetPassword = () => {
             />
 
             {errors.passwordConfirmation && (
-              <p className="error-message">
+              <p className="error">
                 {errors.passwordConfirmation.message}
               </p>
             )}
@@ -129,13 +136,7 @@ const ResetPassword = () => {
         </form>
 
         {message && (
-          <p
-            className={
-              isError
-                ? 'error-message'
-                : 'success-message'
-            }
-          >
+          <p className={isError ? "error" : "success-message"}>
             {message}
           </p>
         )}
@@ -143,40 +144,42 @@ const ResetPassword = () => {
       </div>
 
       <style jsx>{`
+
         .container {
           display: flex;
           justify-content: center;
           align-items: center;
           min-height: 100vh;
           background-color: #f6f6f6;
+          padding: 30px 16px;
+          box-sizing: border-box;
         }
 
-        .box {
+        .login-box {
           background: #fff;
           width: 100%;
-          max-width: 420px;
+          max-width: 650px;
           padding: 48px 40px;
-          border-radius: 8px;
+          box-sizing: border-box;
           box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-          border-top: 4px solid #c3002f;
+          border-top: 4px solid #00c372;
         }
 
         .logo {
-          font-size: 22px;
-          font-weight: 700;
-          color: #c3002f;
+          text-align: center;
+          margin-top: -15px;
           margin-bottom: 30px;
         }
 
         h1 {
-          font-size: 20px;
+          font-size: 22px;
           font-weight: 500;
           color: #111;
-          margin-bottom: 24px;
+          margin: 0 0 30px;
         }
 
         .input-group {
-          margin-bottom: 20px;
+          margin-bottom: 25px;
           display: flex;
           flex-direction: column;
         }
@@ -187,7 +190,9 @@ const ResetPassword = () => {
           margin-bottom: 6px;
         }
 
-        input {
+        input[type="password"] {
+          width: 100%;
+          box-sizing: border-box;
           padding: 12px 10px;
           border: 1px solid #ccc;
           border-radius: 4px;
@@ -196,25 +201,27 @@ const ResetPassword = () => {
         }
 
         input:focus {
-          border-color: #c3002f;
+          border-color: #00c368;
+          background-color: #fff;
+          box-shadow: 0 0 0 2px rgba(0, 195, 104, 0.15);
           outline: none;
-          box-shadow: 0 0 0 2px rgba(195, 0, 47, 0.15);
         }
 
         button {
           width: 100%;
           padding: 12px;
-          background-color: #c3002f;
+          background-color: #27dd5a;
           color: #fff;
           border: none;
           border-radius: 4px;
           font-size: 15px;
           cursor: pointer;
-          margin-top: 8px;
+          font-weight: 500;
+          margin-top: 20px;
         }
 
         button:hover {
-          background-color: #a00025;
+          background-color: #04770e;
         }
 
         .success-message {
@@ -223,21 +230,33 @@ const ResetPassword = () => {
           font-size: 14px;
         }
 
-        .error-message {
+        .error {
           margin-top: 6px;
           color: #c3002f;
           font-size: 14px;
         }
 
         @media (max-width: 480px) {
-          .box {
-            padding: 32px 24px;
+
+          .container {
+            padding: 20px 12px;
+          }
+
+          .login-box {
+            padding: 32px 20px;
+          }
+
+          .logo {
+            margin-bottom: 24px;
           }
 
           h1 {
-            font-size: 18px;
+            font-size: 20px;
+            margin-bottom: 24px;
           }
+
         }
+
       `}</style>
     </div>
   );
