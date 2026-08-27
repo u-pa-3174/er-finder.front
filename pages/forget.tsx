@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -35,24 +36,26 @@ const ForgotPassword = () => {
       setMessage("パスワードリセット用のメールを送信しました。");
       setIsError(false);
     } catch (error: any) {
-      setMessage(
-        "送信に失敗しました。メールアドレスを確認してください。"
-      );
+      setMessage("送信に失敗しました。メールアドレスを確認してください。");
       setIsError(true);
     }
   };
 
   return (
     <div className="container">
-      <div className="box">
+      <div className="login-box">
 
         <div className="logo">
-          ER-Finder
+          <Image
+            src="/ロゴ.jpg"
+            alt="er-finder ロゴ"
+            width={170}
+            height={40}
+            priority
+          />
         </div>
 
-        <h1>
-          パスワードをお忘れですか？
-        </h1>
+        <h1>パスワードをお忘れですか？</h1>
 
         <p className="description">
           ご登録のメールアドレスを入力してください。パスワード再設定用のリンクをお送りします。
@@ -61,9 +64,7 @@ const ForgotPassword = () => {
         <form onSubmit={handleSubmit(onSubmit)}>
 
           <div className="input-group">
-            <label htmlFor="email">
-              メールアドレス
-            </label>
+            <label htmlFor="email">メールアドレス</label>
 
             <input
               type="email"
@@ -75,7 +76,7 @@ const ForgotPassword = () => {
             />
 
             {errors.email && (
-              <p className="error-message">
+              <p className="error">
                 {errors.email.message}
               </p>
             )}
@@ -88,13 +89,7 @@ const ForgotPassword = () => {
         </form>
 
         {message && (
-          <p
-            className={
-              isError
-                ? "error-message"
-                : "success-message"
-            }
-          >
+          <p className={isError ? "error" : "success-message"}>
             {message}
           </p>
         )}
@@ -102,33 +97,35 @@ const ForgotPassword = () => {
       </div>
 
       <style jsx>{`
+
         .container {
           display: flex;
           justify-content: center;
           align-items: center;
           min-height: 100vh;
           background-color: #f6f6f6;
+          padding: 40px 20px 50px;
+          box-sizing: border-box;
         }
 
-        .box {
+        .login-box {
           background: #fff;
           width: 100%;
-          max-width: 420px;
+          max-width: 650px;
           padding: 48px 40px;
-          border-radius: 8px;
+          box-sizing: border-box;
           box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-          border-top: 4px solid #c3002f;
+          border-top: 4px solid #00c372;
         }
 
         .logo {
-          font-size: 22px;
-          font-weight: 700;
-          color: #c3002f;
+          text-align: center;
+          margin-top: -15px;
           margin-bottom: 30px;
         }
 
         h1 {
-          font-size: 20px;
+          font-size: 22px;
           font-weight: 500;
           color: #111;
           margin-bottom: 12px;
@@ -137,12 +134,12 @@ const ForgotPassword = () => {
         .description {
           font-size: 13px;
           color: #666;
-          margin-bottom: 24px;
+          margin-bottom: 30px;
           line-height: 1.6;
         }
 
         .input-group {
-          margin-bottom: 20px;
+          margin-bottom: 25px;
           display: flex;
           flex-direction: column;
         }
@@ -153,7 +150,9 @@ const ForgotPassword = () => {
           margin-bottom: 6px;
         }
 
-        input {
+        input[type="email"] {
+          width: 100%;
+          box-sizing: border-box;
           padding: 12px 10px;
           border: 1px solid #ccc;
           border-radius: 4px;
@@ -162,25 +161,27 @@ const ForgotPassword = () => {
         }
 
         input:focus {
-          border-color: #c3002f;
+          border-color: #00c368;
+          background-color: #fff;
+          box-shadow: 0 0 0 2px rgba(0, 195, 104, 0.15);
           outline: none;
-          box-shadow: 0 0 0 2px rgba(195, 0, 47, 0.15);
         }
 
         button {
           width: 100%;
           padding: 12px;
-          background-color: #c3002f;
+          background-color: #27dd5a;
           color: #fff;
           border: none;
           border-radius: 4px;
           font-size: 15px;
           cursor: pointer;
-          margin-top: 8px;
+          font-weight: 500;
+          margin-top: 20px;
         }
 
         button:hover {
-          background-color: #a00025;
+          background-color: #04770e;
         }
 
         .success-message {
@@ -189,21 +190,46 @@ const ForgotPassword = () => {
           font-size: 14px;
         }
 
-        .error-message {
+        .error {
           margin-top: 6px;
           color: #c3002f;
           font-size: 14px;
         }
 
         @media (max-width: 480px) {
-          .box {
-            padding: 32px 24px;
+
+          .container {
+            padding: 32px 16px 40px;
+          }
+
+          .login-box {
+            padding: 32px 20px;
+          }
+
+          .logo {
+            margin-bottom: 24px;
           }
 
           h1 {
-            font-size: 18px;
+            font-size: 19px;
+          }
+
+          .description {
+            font-size: 13px;
+            margin-top: 30px;
+            margin-bottom: 24px;
+          }
+
+          input[type="email"] {
+            padding: 11px 10px;
+            font-size: 16px;
+          }
+
+          button {
+            padding: 12px;
           }
         }
+
       `}</style>
     </div>
   );
