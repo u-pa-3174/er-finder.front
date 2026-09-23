@@ -32,16 +32,24 @@ const Login = () => {
       const client = response.headers["client"];
       const accessToken = response.headers["access-token"];
 
-      Cookies.set("uid", uid);
-      Cookies.set("client", client);
-      Cookies.set("access-token", accessToken);
+      //ここから
+      alert(JSON.stringify({
+  uid,
+  client,
+  accessToken
+}));
+
+
+      Cookies.set("uid", uid, { path: "/" });
+      Cookies.set("client", client, { path: "/" });
+      Cookies.set("access-token", accessToken, { path: "/" });
 
       const user = await login(uid, client, accessToken);
 
       if (user?.hospital_id) {
         router.push(`/${user.hospital_id}/edit`);
       } else {
-        router.push("/hospitals");
+        router.push("/test7");
       }
 
     } catch (error: any) {

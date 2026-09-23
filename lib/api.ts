@@ -142,6 +142,7 @@ export const forgotPasswordApi = async (
   return await api.post("/auth/password", data);
 };
 
+//要改善の可能性
 export const resetPasswordApi = async (data: {
   password: string;
   password_confirmation: string;

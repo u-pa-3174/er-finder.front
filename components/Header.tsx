@@ -43,7 +43,8 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
 
   return (
     <header className="header">
-      <div className="left-section">
+      
+      <div className="title-section">
         <div className="logo">
           <Link href="/about">
             <Image
@@ -55,13 +56,12 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             />
           </Link>
         </div>
-
         <div className="sub-title">イーアール・ファインダー</div>
       </div>
 
       {!isLoggedIn && (
-        <div className="right-section">
-          <p className="info-text">
+        <div className="service-description">
+          <p className="sd-text">
             イーアール・ファインダーは、病院の救急搬送の可否をリアルタイムで確認できるサービスです。
           </p>
         </div>
@@ -119,7 +119,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
         )}
       </nav>
 
-      {/* スマホ用ハンバーガーボタン */}
+      {/* サイドバー開閉ボタン */}
       <button
         className="menu-toggle"
         onClick={() => setIsMenuOpen(true)}
@@ -135,7 +135,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
         />
       )}
 
-      {/* スマホ用メニュー */}
+      {/* モバイル用メニュー */}
       <div className={`mobile-menu ${isMenuOpen ? "open" : ""}`}>
         <button
           className="close-btn"
@@ -249,7 +249,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           z-index: 1000;
         }
 
-        .left-section {
+        .title-section {
           display: flex;
           flex-direction: column;
           margin-left: 110px;
@@ -268,13 +268,13 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           margin-left: 3px;
         }
 
-        .right-section {
+        .service-description {
           flex: 1;
           margin-right: 305px;
           max-width: 210px;
         }
 
-        .info-text {
+        .sd-text {
           font-size: 12px;
           color: #333;
           line-height: 1.4;

@@ -94,7 +94,7 @@ const SideBox: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* スマホ版：画像なし */}
+      {/* レスポンシブ版*/}
       <div className="mobile-only">
         {!isLoggedIn && (
           <>
@@ -267,23 +267,23 @@ const SideBox: React.FC<Props> = ({
         }
 
         .dashed-divider {
-  height: 1px;
-  border: none;
-  background-image: linear-gradient(
-    to right,
-    #ccc 40%,
-    transparent 40%
-  );
-  background-size: 8px 1px;
-  background-repeat: repeat-x;
-  margin: 8px 0 0 0;
-}
+          height: 1px;
+          border: none;
+          background-image: linear-gradient(
+          to right,
+        #ccc 40%,
+          transparent 40%
+          );
+          background-size: 8px 1px;
+          background-repeat: repeat-x;
+          margin: 8px 0 0 0;
+        }
 
-@media (max-width: 768px) {
-  .dashed-divider {
-    background-size: 20px 1px;
-  }
-}
+        @media (max-width: 768px) {
+          .dashed-divider {
+          background-size: 12px 1px;
+          }
+        }
 
         .icon-title-wrapper {
           text-align: center;
