@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -43,7 +44,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
 
   return (
     <header className="header">
-      
       <div className="title-section">
         <div className="logo">
           <Link href="/about">
@@ -216,10 +216,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
               <p className="no-notification">通知はありません</p>
             ) : (
               notifications.map((n) => (
-                <div
-                  key={n.id}
-                  className="notification-item"
-                >
+                <div key={n.id} className="notification-item">
                   <span className="notification-time">
                     {formatDate(n.created_at)}
                   </span>
@@ -322,17 +319,34 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           display: none;
         }
 
+        /* タブレット幅: 余白を縮めて窮屈さを軽減 */
+        @media (max-width: 1024px) {
+          .title-section {
+            margin-left: 24px;
+          }
+
+          .service-description {
+            margin-right: 24px;
+          }
+
+          .nav {
+            margin-left: 0;
+            margin-right: 24px;
+          }
+        }
+
+        /* スマホ幅 */
         @media (max-width: 768px) {
           .header {
             padding: 0 12px;
             height: 70px;
           }
 
-          .left-section {
-            margin-left: 0;
+          .title-section {
+            margin-left: 8px;
           }
 
-          .right-section {
+          .service-description {
             display: none;
           }
 
