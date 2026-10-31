@@ -258,7 +258,6 @@ const HospitalList: React.FC<Props> = ({
       </div>
 
       <style jsx>{`
-
         .hospital-box {
           border: 2px solid #ccc;
           flex: 1;
