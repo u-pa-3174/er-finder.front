@@ -160,7 +160,7 @@ const SideBox: React.FC<Props> = ({
         </select>
       </div>
 
-      {/* クリア */}
+      {/* クリアボタン */}
       <div className="search-frame clear-frame">
         <p
           className="clear-text"
