@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -67,7 +66,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
         </div>
       )}
 
-      {/* PC用ナビ */}
       <nav className="nav">
         {onRefresh && (
           <button className="button" onClick={onRefresh}>
