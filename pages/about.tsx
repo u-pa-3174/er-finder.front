@@ -151,7 +151,7 @@ const AboutPage = () => {
             <div className="image-flow">
 
               <Image
-                src="/phone1.png"
+                src="/before.png"
                 alt="説明画像1"
                 width={230}
                 height={230}
@@ -162,7 +162,7 @@ const AboutPage = () => {
               </span>
 
               <Image
-                src="/phone2.png"
+                src="/after.png"
                 alt="説明画像2"
                 width={230}
                 height={230}
