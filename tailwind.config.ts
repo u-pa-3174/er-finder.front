@@ -21,3 +21,4 @@ const config: Config = {
   plugins: [],
 };
 export default config;
+{/* 医療機関 */}
