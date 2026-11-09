@@ -79,7 +79,7 @@ const SignUp = () => {
     <div className="container">
       <div className="login-box">
         <div className="logo">
-          <Image src="/ロゴ.jpg" alt="er-finder ロゴ" width={170} height={40} />
+          <Image src="/サービスロゴ.jpg" alt="er-finder ロゴ" width={170} height={40} />
         </div>
 
         <h1>サインアップ</h1>

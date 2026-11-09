@@ -73,7 +73,7 @@ const Login = () => {
       <div className="login-box">
         <div className="logo">
           <Image
-            src="/ロゴ.jpg"
+            src="/サービスロゴ.jpg"
             alt="er-finder ロゴ"
             width={170}
             height={40}

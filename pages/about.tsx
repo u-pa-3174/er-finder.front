@@ -17,7 +17,7 @@ const AboutPage = () => {
         ============================== */}
         <div className="hero">
           <img
-            src="/hero1.png"
+            src="/hero.png"
             alt="ER Finder"
             className="hero-image"
           />
@@ -59,7 +59,7 @@ const AboutPage = () => {
                 {/* 病院画像 */}
                 <div className="sample-image-wrapper">
                   <Image
-                    src="/h6.png"
+                    src="/SampleHospital.png"
                     alt="病院画像"
                     width={257}
                     height={170}
