@@ -208,7 +208,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
 
         {isGeneralUser && (
           <div className="notification-box">
-            <h3 className="notification-title">🔔 通知</h3>
+            <h3 className="notification-title">通知</h3>
 
             {notifications.length === 0 ? (
               <p className="no-notification">通知はありません</p>
@@ -317,7 +317,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           display: none;
         }
 
-        /* タブレット幅: 余白を縮めて窮屈さを軽減 */
+
         @media (max-width: 1024px) {
           .title-section {
             margin-left: 24px;
@@ -333,7 +333,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           }
         }
 
-        /* スマホ幅 */
+        
         @media (max-width: 768px) {
           .header {
             padding: 0 12px;
