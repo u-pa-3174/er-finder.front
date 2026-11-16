@@ -47,7 +47,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
         <div className="logo">
           <Link href="/about">
             <Image
-              src="/ロゴ.jpg"
+              src="/サービスロゴ.jpg"
               alt="er-finder ロゴ"
               width={170}
               height={40}
