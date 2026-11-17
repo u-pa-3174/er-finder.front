@@ -1,9 +1,6 @@
 import axios from 'axios';
 import Cookies from 'js-cookie';
 
-// ==============================
-// baseURL設定（環境に応じて切り替え）
-// ==============================
 const baseURL = process.env.NODE_ENV === 'production' 
   ? 'https://er-finder-api.onrender.com/api/v1'
   : 'http://localhost:3000/api/v1';
@@ -12,17 +9,14 @@ const api = axios.create({
   baseURL,
 });
 
-// ==============================
-// logout関数を登録する口
-// ==============================
+// logout関数を登録
 let logoutHandler: (() => void) | null = null;
 export const setLogoutHandler = (fn: () => void) => {
   logoutHandler = fn;
 };
 
-// ==============================
+
 // リクエストインターセプター
-// ==============================
 api.interceptors.request.use((config) => {
   config.headers.set('access-token', Cookies.get('access-token') || '');
   config.headers.set('client', Cookies.get('client') || '');
@@ -31,9 +25,8 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// ==============================
+
 // レスポンスインターセプター
-// ==============================
 api.interceptors.response.use(
   (response) => {
     const accessToken = response.headers['access-token'];
@@ -63,9 +56,7 @@ api.interceptors.response.use(
   }
 );
 
-// ==============================
-// 型定義
-// ==============================
+
 export interface Hospital {
   id: number;
   name: string;
@@ -120,9 +111,7 @@ export interface LoginUser {
   hospital_id: number | null;
 }
 
-// ==============================
-// 認証API
-// ==============================
+
 export const signUpApi = async (data: SignUpParams) => {
   return await api.post('/auth', data);
 };
@@ -142,7 +131,7 @@ export const forgotPasswordApi = async (
   return await api.post("/auth/password", data);
 };
 
-//要改善の可能性
+
 export const resetPasswordApi = async (data: {
   password: string;
   password_confirmation: string;
@@ -166,9 +155,7 @@ export const resetPasswordApi = async (data: {
   );
 };
 
-// ==============================
-// ログインユーザーAPI
-// ==============================
+
 export const fetchLoginUserApi = async (
   uid: string,
   client: string,
@@ -180,9 +167,7 @@ export const fetchLoginUserApi = async (
   return res.data;
 };
 
-// =============================
-// 病院API
-// ==============================
+
 export const fetchHospitalsApi = async (
   params: FetchHospitalsParams
 ): Promise<HospitalsResponse> => {
@@ -196,10 +181,12 @@ export const fetchHospitalsApi = async (
   return res.data;
 };
 
+
 export const fetchHospitalApi = async (id: number): Promise<Hospital> => {
   const res = await api.get(`/hospitals/${id}`);
   return res.data;
 };
+
 
 export const updateHospitalApi = async (
   id: number,
@@ -208,18 +195,13 @@ export const updateHospitalApi = async (
   await api.patch(`/hospitals/${id}`, formData);
 };
 
-// ==============================
-// 通知API
-// ==============================
+
 export const fetchNotificationsApi = async (): Promise<Notification[]> => {
   const res = await api.get('/notifications');
   return res.data;
 };
 
-// ==============================
-// お気に入りAPI
-// ==========================
-// ====
+
 export const toggleFavoriteApi = async (
   hospitalId: number,
   isFavorited: boolean
@@ -231,12 +213,10 @@ export const toggleFavoriteApi = async (
   }
 };
 
+
 export const fetchFavoritesApi = async (): Promise<Hospital[]> => {
   const res = await api.get('/favorites');
   return res.data.hospitals;
 };
 
-// ==============================
-// export
-// ==============================
 export default api;
