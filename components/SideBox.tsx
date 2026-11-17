@@ -59,8 +59,6 @@ const SideBox: React.FC<Props> = ({
               </p>
             </div>
 
-            <hr className="divider" />
-
             <div className="info-section">
               <div className="image">
                 <Image
@@ -77,8 +75,6 @@ const SideBox: React.FC<Props> = ({
                 受け入れ情報の掲載を希望される病院様はこちら
               </p>
             </div>
-
-            <hr className="divider" />
           </>
         )}
 
@@ -94,7 +90,7 @@ const SideBox: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* レスポンシブ版*/}
+      {/* レスポンシブ版 */}
       <div className="mobile-only">
         {!isLoggedIn && (
           <>
@@ -106,8 +102,8 @@ const SideBox: React.FC<Props> = ({
               </p>
             </div>
 
-              <hr className="dashed-divider" />
-              
+            <hr className="dashed-divider" />
+
             <div className="info-block-mobile">
               <p className="info-title-mobile">病院関係者の方へ</p>
 
@@ -120,18 +116,14 @@ const SideBox: React.FC<Props> = ({
 
         <hr className="divider" />
 
-        <p className="info-title-mobile search-heading">
-          病院を探す
-        </p>
+        <p className="info-title-mobile search-heading">病院を探す</p>
 
         <hr className="dashed-divider" />
       </div>
 
       {/* フリーワード検索 */}
       <div className="search-frame">
-        <h3 className="search-title">
-          フリーワードで探す
-        </h3>
+        <h3 className="search-title">フリーワードで探す</h3>
 
         <input
           type="text"
@@ -144,9 +136,7 @@ const SideBox: React.FC<Props> = ({
 
       {/* 地域検索 */}
       <div className="search-frame">
-        <h3 className="search-title">
-          地域から探す
-        </h3>
+        <h3 className="search-title">地域から探す</h3>
 
         <select
           value={selectedRegion}
@@ -177,20 +167,13 @@ const SideBox: React.FC<Props> = ({
       <div className="pc-only">
         {isGeneralUser && (
           <div className="notification-box">
-            <h3 className="notification-title">
-              🔔 通知
-            </h3>
+            <h3 className="notification-title">🔔 通知</h3>
 
             {notifications.length === 0 ? (
-              <p className="no-notification">
-                通知はありません
-              </p>
+              <p className="no-notification">通知はありません</p>
             ) : (
               notifications.map((notification) => (
-                <div
-                  key={notification.id}
-                  className="notification-item"
-                >
+                <div key={notification.id} className="notification-item">
                   <span className="notification-time">
                     {formatDate(notification.created_at)}
                   </span>
@@ -221,8 +204,9 @@ const SideBox: React.FC<Props> = ({
           display: none;
         }
 
+        /* PC：中央寄せは外して、線は border-bottom で引く */
         .info-section {
-          text-align: center;
+          border-bottom: 1px solid #2c7be5;
         }
 
         .image {
@@ -266,39 +250,48 @@ const SideBox: React.FC<Props> = ({
           margin: 0;
         }
 
+        /* 点線（背景方式）：間隔は background-size で調整 */
         .dashed-divider {
           height: 1px;
           border: none;
           background-image: linear-gradient(
-          to right,
-        #ccc 40%,
-          transparent 40%
+            to right,
+            #ccc 40%,
+            transparent 40%
           );
           background-size: 8px 1px;
           background-repeat: repeat-x;
           margin: 8px 0 0 0;
         }
 
-        @media (max-width: 768px) {
-          .dashed-divider {
-          background-size: 12px 1px;
-          }
-        }
-
         .icon-title-wrapper {
           text-align: center;
           padding: 12px 0;
-          border-bottom: 1px dashed #ccc;
           line-height: 0;
+          background-image: linear-gradient(
+            to right,
+            #ccc 40%,
+            transparent 40%
+          );
+          background-size: 8px 1px;
+          background-repeat: repeat-x;
+          background-position: bottom;
         }
 
         .search-frame {
           padding: 20px 25px;
-          border-bottom: 1px dashed #ccc;
+          background-image: linear-gradient(
+            to right,
+            #ccc 40%,
+            transparent 40%
+          );
+          background-size: 8px 1px;
+          background-repeat: repeat-x;
+          background-position: bottom;
         }
 
         .clear-frame {
-          border-bottom: none;
+          background-image: none;
         }
 
         .search-title {
@@ -393,6 +386,12 @@ const SideBox: React.FC<Props> = ({
 
           .mobile-only {
             display: block;
+          }
+
+          .dashed-divider,
+          .search-frame,
+          .icon-title-wrapper {
+            background-size: 12px 1px;
           }
         }
       `}</style>
