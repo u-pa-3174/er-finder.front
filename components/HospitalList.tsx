@@ -324,7 +324,6 @@ const HospitalList: React.FC<Props> = ({
           margin-left: 30px;
         }
 
-        /* PC版：227 × 170 */
         .hospital-image {
           width: 227px;
           height: 170px;
@@ -415,9 +414,6 @@ const HospitalList: React.FC<Props> = ({
           padding: 0 6px;
         }
 
-        /* ========================== */
-        /* スマホ対応 */
-        /* ========================== */
 
         @media (max-width: 768px) {
 
@@ -447,7 +443,6 @@ const HospitalList: React.FC<Props> = ({
             margin-left: 0;
           }
 
-          /* スマホ版だけ画像サイズ変更 */
           .hospital-image {
             width: 200px;
             height: 150px;
