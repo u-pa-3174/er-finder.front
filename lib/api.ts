@@ -66,6 +66,7 @@ export interface Hospital {
   message: string;
   is_favorited: boolean;
   emergency_transport: boolean;
+  emergency_transport_updated_at: string | null;
   image_url: string | null;
   hospital_id: number;      
 }
