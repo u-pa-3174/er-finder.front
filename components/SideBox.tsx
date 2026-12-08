@@ -1,5 +1,7 @@
+
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useAuth } from "../context/AuthContext";
 
 interface Notification {
@@ -38,7 +40,6 @@ const SideBox: React.FC<Props> = ({
 
   return (
     <aside className="side-box">
-      {/* PC版：画像あり */}
       <div className="pc-only">
         {!isLoggedIn && (
           <>
@@ -56,10 +57,11 @@ const SideBox: React.FC<Props> = ({
 
               <p className="info-text">
                 新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
+                登録は<Link href="https://er-finder-front.vercel.app/SignUp">こちら</Link>
               </p>
             </div>
 
-            <div className="info-section">
+            <div className="info-section2">
               <div className="image">
                 <Image
                   src="/病院関係者の方へ.png"
@@ -72,7 +74,8 @@ const SideBox: React.FC<Props> = ({
               </div>
 
               <p className="info-text">
-                受け入れ情報の掲載を希望される病院様はこちら
+                受け入れ情報の掲載を希望される病院様は
+                <Link href="https://er-finder-front.vercel.app/AdminRegister">こちら</Link>
               </p>
             </div>
           </>
@@ -99,6 +102,7 @@ const SideBox: React.FC<Props> = ({
 
               <p className="info-text-mobile">
                 新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
+                登録は<Link href="https://er-finder-front.vercel.app/SignUp">こちら</Link>
               </p>
             </div>
 
@@ -108,7 +112,8 @@ const SideBox: React.FC<Props> = ({
               <p className="info-title-mobile">病院関係者の方へ</p>
 
               <p className="info-text-mobile">
-                受け入れ情報の掲載を希望される病院様はこちら
+                受け入れ情報の掲載を希望される病院様は
+                <Link href="https://er-finder-front.vercel.app/AdminRegister">こちら</Link>
               </p>
             </div>
           </>
@@ -167,7 +172,7 @@ const SideBox: React.FC<Props> = ({
       <div className="pc-only">
         {isGeneralUser && (
           <div className="notification-box">
-            <h3 className="notification-title">🔔 通知</h3>
+            <h3 className="notification-title">通知</h3>
 
             {notifications.length === 0 ? (
               <p className="no-notification">通知はありません</p>
@@ -204,7 +209,6 @@ const SideBox: React.FC<Props> = ({
           display: none;
         }
 
-        /* PC：中央寄せは外して、線は border-bottom で引く */
         .info-section {
           border-bottom: 1px solid #2c7be5;
         }
@@ -218,6 +222,11 @@ const SideBox: React.FC<Props> = ({
           line-height: 1.6;
           margin: 13px 10px;
           color: #666;
+        }
+
+        .info-section2 {
+          border-bottom: 1px solid #2c7be5;
+          text-align: center;
         }
 
         .info-block-mobile {
@@ -250,7 +259,6 @@ const SideBox: React.FC<Props> = ({
           margin: 0;
         }
 
-        /* 点線（背景方式）：間隔は background-size で調整 */
         .dashed-divider {
           height: 1px;
           border: none;
