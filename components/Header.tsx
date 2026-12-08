@@ -61,7 +61,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
       {!isLoggedIn && (
         <div className="service-description">
           <p className="sd-text">
-            イーアール・ファインダーは、病院の救急搬送の可否をリアルタイムで確認できるサービスです。
+            イーアール・ファインダーは、福島県内の病院の救急搬送の可否を確認できるサービスです。
           </p>
         </div>
       )}
@@ -133,7 +133,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
         />
       )}
 
-      {/* モバイル用メニュー */}
+      {/* レスポンシブ用メニュー */}
       <div className={`mobile-menu ${isMenuOpen ? "open" : ""}`}>
         <button
           className="close-btn"
