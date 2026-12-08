@@ -1,3 +1,4 @@
+
 import { useRef } from 'react';
 import Link from 'next/link';
 import { LuMapPinned } from "react-icons/lu";
@@ -16,6 +17,7 @@ interface Hospital {
   phone_number: string;
   is_favorited: boolean;
   emergency_transport: boolean;
+  emergency_transport_updated_at: string | null;
   message: string;
   hospital_id: number;
 }
@@ -25,7 +27,6 @@ interface Props {
   isLoggedIn: boolean;
   updateFavorites: (id: number, isFavorited: boolean) => void;
   selectedRegion: string;
-
   page: number;
   totalPages: number;
   setPage: (page: number) => void;
@@ -141,7 +142,7 @@ const HospitalList: React.FC<Props> = ({
                 <Image
                   src={hospital.image_url}
                   alt={`${hospital.name}の画像`}
-                  width={227}
+                  width={240}
                   height={170}
                   className="hospital-image"
                 />
@@ -180,7 +181,7 @@ const HospitalList: React.FC<Props> = ({
                     size={22}
                     color="#717374"
                   />
-                  <span>緊急搬送の可否:</span>
+                  <span>緊急搬送の受け入れ:</span>
                   {hospital.emergency_transport
                     ? '可'
                     : '不可'}
@@ -193,20 +194,29 @@ const HospitalList: React.FC<Props> = ({
                     color="#717374"
                     style={{
                       marginTop: "7px",
-                      marginLeft:"2px",
+                      marginLeft: "2px",
                       flexShrink: 0
                     }}
                   />
                   <div className="message-block">
-                     <p className="message-title">病院からのメッセージ</p>
-                     <p className="message">
+                    <p className="message-title">病院からのメッセージ</p>
+                    <p className="message">
                       {hospital.message}
-                     </p>
+                    </p>
                   </div>
                 </div>
 
               </div>
             </div>
+
+            <p className="updated-at">
+              受け入れ情報最終更新時刻：
+              {hospital.emergency_transport_updated_at
+                ? new Date(
+                    hospital.emergency_transport_updated_at
+                  ).toLocaleString('ja-JP')
+                : '未更新'}
+            </p>
 
             <hr className="border" />
 
@@ -290,7 +300,7 @@ const HospitalList: React.FC<Props> = ({
         .divider {
           border: none;
           border-top: 4px solid #2ca1e5;
-          margin: 16px 20px;
+          margin: 20px 20px 0;
         }
 
         ul {
@@ -302,14 +312,17 @@ const HospitalList: React.FC<Props> = ({
         .hospital-item {
           margin-left: 20px;
           margin-right: 20px;
-          margin-bottom: 20px;
-          padding-bottom: 12px;
         }
 
         .hospital-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
+          margin-top: 25px;
+        }
+
+        .hospital-header h3 {
+          margin-left: 6px;
         }
 
         .hospital-info-group {
@@ -339,7 +352,7 @@ const HospitalList: React.FC<Props> = ({
 
         p {
           font-size: 15px;
-          font-weight: 350;
+          font-weight: 300;
           margin: 4px 0;
         }
 
@@ -356,12 +369,19 @@ const HospitalList: React.FC<Props> = ({
         }
 
         .message-block {
-         display: flex;
-         flex-direction: column;
+          display: flex;
+          flex-direction: column;
         }
 
         .message-title {
-         font-weight: 600;
+          font-weight: 600;
+        }
+
+        .updated-at {
+          text-align: right;
+          font-size: 11px;
+          color: #888;
+          margin: 8px 0 0;
         }
 
         .border {
@@ -413,7 +433,6 @@ const HospitalList: React.FC<Props> = ({
         .dots {
           padding: 0 6px;
         }
-
 
         @media (max-width: 768px) {
 
