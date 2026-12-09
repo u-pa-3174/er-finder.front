@@ -157,6 +157,7 @@ const Home: React.FC = () => {
       <style jsx>{`
         .page {
           padding-top: 30px;
+          padding-bottom: 60px;
           background-color: #32a4e636;
         }
 
