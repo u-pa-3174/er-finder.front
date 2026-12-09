@@ -1,4 +1,3 @@
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -152,6 +151,9 @@ const SideBox: React.FC<Props> = ({
           <option value="福島市">福島市</option>
           <option value="郡山市">郡山市</option>
           <option value="会津若松市">会津若松市</option>
+          <option value="須賀川市">須賀川市</option>
+          <option value="いわき市">いわき市</option>
+          <option value="相馬市">相馬市</option>
         </select>
       </div>
 
