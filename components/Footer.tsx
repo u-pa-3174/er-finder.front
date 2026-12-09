@@ -3,7 +3,7 @@ const Footer = () => {
     return (
       <footer className="footer">
         <div className="footer-inner">
-          <p>© 2025 Doctors Finder</p>
+          <p>© 2026 ER Finder</p>
           <nav>
             <a href="/terms">利用規約</a> | <a href="/privacy">プライバシーポリシー</a> | <a href="/contact">お問い合わせ</a>
           </nav>
