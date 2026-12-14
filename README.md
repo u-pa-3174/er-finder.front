@@ -70,7 +70,7 @@ https://er-finder-front.vercel.app/home
 ![ER図](public/db.png)
 
 ## 画面遷移図
-![画面遷移図](public/screen-flow.png)
+![画面遷移図](public/画面遷移図.png)
 
 
 ## 技術スタック
