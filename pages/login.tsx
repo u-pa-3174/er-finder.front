@@ -56,9 +56,9 @@ const Login = () => {
       const user = await login(uid, client, accessToken);
 
       if (user?.hospital_id) {
-        router.push(`/${user.hospital_id}/edit`);
+        router.push(`/hospitals/${user.hospital_id}/edit`);
       } else {
-        router.push("/hospitals");
+        router.push("/home");
       }
     } catch (error: any) {
       Cookies.remove("uid");
