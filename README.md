@@ -49,9 +49,9 @@ https://er-finder-front.vercel.app/home
 ## テスト用デモアカウント
 以下のメールアドレスとパスワードでログインし、サービスを体験していただけます。
 - ログインページ：https://er-finder-front.vercel.app/login
-- メールアドレス：　一般ユーザーアカウント:test1@test.com
+- メールアドレス：　一般ユーザーアカウント:　test1@test.com
 
-　　　　　　　　　　　病院管理ユーザーアカウント:test2@test.com
+　　　　　　　　　　　病院管理ユーザーアカウント:　test2@test.com
 - パスワード：aaa111
 
 ---
@@ -76,8 +76,9 @@ https://er-finder-front.vercel.app/home
 ## 技術スタック
 
 ### フロントエンド
+- React　18.2.8
 - Next.js　14.1.2
-- TypeScript   18.2.8
+- TypeScript   
 
 ### バックエンド
 - Ruby on Rails（APIモード） 7.2.2
