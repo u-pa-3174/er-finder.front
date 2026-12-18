@@ -188,7 +188,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           {!isLoggedIn ? (
             <li>
               <Link
-                href="/login6"
+                href="/login"
                 onClick={() => setIsMenuOpen(false)}
               >
                 ログイン
