@@ -1,4 +1,3 @@
-
 import { useRef } from 'react';
 import Link from 'next/link';
 import { LuMapPinned } from "react-icons/lu";
@@ -104,11 +103,7 @@ const HospitalList: React.FC<Props> = ({
           <li key={hospital.id} className="hospital-item">
 
             <div className="hospital-header">
-              <h3>
-                <Link href={`/${hospital.hospital_id}/edit`}>
-                  {hospital.name}
-                </Link>
-              </h3>
+              <h3>{hospital.name}</h3>
 
               {isLoggedIn && (
                 <button
