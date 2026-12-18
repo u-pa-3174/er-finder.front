@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -29,6 +30,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const hasHospital = currentUser?.hospital_id;
+  const isHomePage = router.pathname === "/home";
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -96,15 +98,17 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
-        <button className="button" onClick={() => router.push("/")}>
-          <IoHomeOutline style={{ fontSize: "60px", color: "blue" }} />
-          <span>ホーム</span>
-        </button>
+        {!isHomePage && (
+          <button className="button" onClick={() => router.push("/home")}>
+            <IoHomeOutline style={{ fontSize: "60px", color: "blue" }} />
+            <span>ホーム</span>
+          </button>
+        )}
 
         {!isLoggedIn ? (
           <button
             className="button"
-            onClick={() => router.push("/login6")}
+            onClick={() => router.push("/login")}
           >
             <IoIosLogIn style={{ fontSize: "60px", color: "blue" }} />
             <span>ログイン</span>
@@ -176,14 +180,16 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             </li>
           )}
 
-          <li>
-            <Link
-              href="/"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              ホーム
-            </Link>
-          </li>
+          {!isHomePage && (
+            <li>
+              <Link
+                href="/home"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                ホーム
+              </Link>
+            </li>
+          )}
 
           {!isLoggedIn ? (
             <li>
@@ -317,7 +323,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           display: none;
         }
 
-
         @media (max-width: 1024px) {
           .title-section {
             margin-left: 24px;
@@ -333,7 +338,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           }
         }
 
-        
         @media (max-width: 768px) {
           .header {
             padding: 0 12px;
