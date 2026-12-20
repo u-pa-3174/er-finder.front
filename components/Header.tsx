@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -11,6 +10,7 @@ import {
 } from "react-icons/io5";
 import { IoIosLogIn, IoIosLogOut } from "react-icons/io";
 import { FaHospitalSymbol } from "react-icons/fa";
+import { FaCircleInfo } from "react-icons/fa6";
 import { useAuth } from "../context/AuthContext";
 
 interface Notification {
@@ -69,6 +69,16 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
       )}
 
       <nav className="nav">
+        {/* サービス紹介 */}
+        <button
+          className="button"
+          onClick={() => router.push("/about")}
+        >
+          <FaCircleInfo style={{ fontSize: "60px", color: "blue" }} />
+          <span>サービス紹介</span>
+        </button>
+
+        {/* 更新 */}
         {onRefresh && (
           <button className="button" onClick={onRefresh}>
             <IoRefreshOutline style={{ fontSize: "60px", color: "blue" }} />
@@ -76,6 +86,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
+        {/* 病院関係者 */}
         {isLoggedIn && hasHospital && (
           <button
             className="button"
@@ -88,6 +99,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
+        {/* 一般ユーザー */}
         {isLoggedIn && !hasHospital && (
           <button
             className="button"
@@ -98,6 +110,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
+        {/* ホーム */}
         {!isHomePage && (
           <button className="button" onClick={() => router.push("/home")}>
             <IoHomeOutline style={{ fontSize: "60px", color: "blue" }} />
@@ -105,6 +118,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
+        {/* ログイン・ログアウト */}
         {!isLoggedIn ? (
           <button
             className="button"
@@ -147,6 +161,17 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
         </button>
 
         <ul className="menu-list">
+          {/* サービス紹介 */}
+          <li>
+            <Link
+              href="/about"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              サービス紹介
+            </Link>
+          </li>
+
+          {/* 更新 */}
           {onRefresh && (
             <li
               onClick={() => {
@@ -158,6 +183,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             </li>
           )}
 
+          {/* 病院関係者 */}
           {isLoggedIn && hasHospital && (
             <li>
               <Link
@@ -169,6 +195,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             </li>
           )}
 
+          {/* 一般ユーザー */}
           {isLoggedIn && !hasHospital && (
             <li>
               <Link
@@ -180,6 +207,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             </li>
           )}
 
+          {/* ホーム */}
           {!isHomePage && (
             <li>
               <Link
@@ -191,6 +219,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             </li>
           )}
 
+          {/* ログイン・ログアウト */}
           {!isLoggedIn ? (
             <li>
               <Link
@@ -212,6 +241,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           )}
         </ul>
 
+        {/* 通知 */}
         {isGeneralUser && (
           <div className="notification-box">
             <h3 className="notification-title">通知</h3>
