@@ -56,7 +56,7 @@ const Login = () => {
       const user = await login(uid, client, accessToken);
 
       if (user?.hospital_id) {
-        router.push(`/hospitals/${user.hospital_id}/edit`);
+        router.push(`/hospitals/${user.hospital_id}`);
       } else {
         router.push("/home");
       }
