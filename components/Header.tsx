@@ -91,7 +91,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           <button
             className="button"
             onClick={() =>
-              router.push(`/hospitals/${currentUser.hospital_id}/edit`)
+              router.push(`/hospitals/${currentUser.hospital_id}/index`)
             }
           >
             <FaHospitalSymbol style={{ fontSize: "60px", color: "blue" }} />
