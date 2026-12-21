@@ -6,12 +6,12 @@ import { FaPhone } from "react-icons/fa6";
 import { FaAmbulance } from "react-icons/fa";
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
-import { fetchHospitalApi, Hospital } from "../../../lib/api";
+import { fetchHospitalApi, HospitalDetail } from "../../../lib/api";
 
 const HospitalDetailPage = () => {
   const router = useRouter();
   const { id } = router.query;
-  const [hospital, setHospital] = useState<Hospital | null>(null);
+  const [hospital, setHospital] = useState<HospitalDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorStatus, setErrorStatus] = useState<number | null>(null);
 
