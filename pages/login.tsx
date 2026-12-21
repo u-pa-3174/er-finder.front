@@ -55,7 +55,12 @@ const Login = () => {
 
       const user = await login(uid, client, accessToken);
 
-      if (user?.hospital_id) {
+      if (!user) {
+        setServerError("ログインに失敗しました");
+        return;
+      }
+
+      if (user.hospital_id) {
         router.push(`/hospitals/${user.hospital_id}`);
       } else {
         router.push("/home");
