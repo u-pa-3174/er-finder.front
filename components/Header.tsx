@@ -91,7 +91,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           <button
             className="button"
             onClick={() =>
-              router.push(`/hospitals/${currentUser.hospital_id}/index`)
+              router.push(`/hospitals/${currentUser.hospital_id}`)
             }
           >
             <FaHospitalSymbol style={{ fontSize: "60px", color: "blue" }} />
@@ -187,7 +187,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           {isLoggedIn && hasHospital && (
             <li>
               <Link
-                href={`/hospitals/${currentUser.hospital_id}/index`}
+                href={`/hospitals/${currentUser.hospital_id}`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 自分の病院
