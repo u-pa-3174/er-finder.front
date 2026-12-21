@@ -49,7 +49,7 @@ api.interceptors.response.use(
       if (logoutHandler) {
         logoutHandler();
       } else {
-        window.location.href = '/sign_in';
+        window.location.href = '/login';
       }
     }
     return Promise.reject(error);
@@ -57,6 +57,7 @@ api.interceptors.response.use(
 );
 
 
+// 一覧で使う病院の型
 export interface Hospital {
   id: number;
   name: string;
@@ -69,6 +70,19 @@ export interface Hospital {
   emergency_transport_updated_at: string | null;
   image_url: string | null;
   hospital_id: number;      
+}
+
+// 詳細ページの型
+export interface HospitalDetail {
+  id: number;
+  name: string;
+  address: string;
+  region: string;
+  phone_number: string;
+  message: string;
+  emergency_transport: boolean;
+  emergency_transport_updated_at: string | null;
+  image_url: string | null;
 }
 
 export interface Notification {
@@ -183,7 +197,7 @@ export const fetchHospitalsApi = async (
 };
 
 
-export const fetchHospitalApi = async (id: number): Promise<Hospital> => {
+export const fetchHospitalApi = async (id: number): Promise<HospitalDetail> => {
   const res = await api.get(`/hospitals/${id}`);
   return res.data;
 };
