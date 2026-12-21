@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { signUpApi } from "../lib/api";
+import { useAuth } from "../context/AuthContext";
 
 const signUpSchema = z.object({
   name: z.string().min(1, "名前を入力してください"),
@@ -24,6 +25,7 @@ type SignUpFormValues = z.infer<typeof signUpSchema>;
 
 const SignUp = () => {
   const router = useRouter();
+  const { login } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
@@ -48,9 +50,20 @@ const SignUp = () => {
         password: data.password,
       });
 
-      Cookies.set("uid", response.headers["uid"], { secure: true });
-      Cookies.set("client", response.headers["client"], { secure: true });
-      Cookies.set("access-token", response.headers["access-token"], { secure: true });
+      const uid = response.headers["uid"];
+      const client = response.headers["client"];
+      const accessToken = response.headers["access-token"];
+
+      Cookies.set("uid", uid, { secure: true });
+      Cookies.set("client", client, { secure: true });
+      Cookies.set("access-token", accessToken, { secure: true });
+
+      const user = await login(uid, client, accessToken);
+
+      if (!user) {
+        setServerError("登録後のログインに失敗しました");
+        return;
+      }
 
       router.push("/hospitals");
     } catch (error: any) {
@@ -59,16 +72,26 @@ const SignUp = () => {
       Cookies.remove("access-token");
 
       if (!error.response) {
-        setServerError("通信エラーが発生しました。ネットワーク状況を確認してください。");
+        setServerError(
+          "通信エラーが発生しました。ネットワーク状況を確認してください。"
+        );
         return;
       }
 
       const rawErrors = error.response.data.errors;
 
       if (rawErrors) {
-        if (rawErrors.name) setError("name", { message: rawErrors.name[0] });
-        if (rawErrors.email) setError("email", { message: rawErrors.email[0] });
-        if (rawErrors.password) setError("password", { message: rawErrors.password[0] });
+        if (rawErrors.name) {
+          setError("name", { message: rawErrors.name[0] });
+        }
+
+        if (rawErrors.email) {
+          setError("email", { message: rawErrors.email[0] });
+        }
+
+        if (rawErrors.password) {
+          setError("password", { message: rawErrors.password[0] });
+        }
       }
     } finally {
       setLoading(false);
@@ -79,7 +102,12 @@ const SignUp = () => {
     <div className="container">
       <div className="login-box">
         <div className="logo">
-          <Image src="/サービスロゴ.jpg" alt="er-finder ロゴ" width={170} height={40} />
+          <Image
+            src="/サービスロゴ.jpg"
+            alt="er-finder ロゴ"
+            width={170}
+            height={40}
+          />
         </div>
 
         <h1>サインアップ</h1>
@@ -87,23 +115,42 @@ const SignUp = () => {
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="input-group">
             <label>名前</label>
-            <input type="text" {...register("name")} />
-            {errors.name && <p className="error">{errors.name.message}</p>}
+
+            <input
+              type="text"
+              {...register("name")}
+            />
+
+            {errors.name && (
+              <p className="error">{errors.name.message}</p>
+            )}
           </div>
 
           <div className="input-group">
             <label>メールアドレス</label>
-            <input type="email" {...register("email")} />
-            {errors.email && <p className="error">{errors.email.message}</p>}
+
+            <input
+              type="email"
+              {...register("email")}
+            />
+
+            {errors.email && (
+              <p className="error">{errors.email.message}</p>
+            )}
           </div>
 
           <div className="input-group">
             <label>パスワード</label>
+
             <input
               type={showPassword ? "text" : "password"}
               {...register("password")}
             />
-            <p className="hint">※6文字以上・英字と数字を含めて入力してください</p>
+
+            <p className="hint">
+              ※6文字以上・英字と数字を含めて入力してください
+            </p>
+
             <label className="show-password">
               <input
                 type="checkbox"
@@ -112,10 +159,15 @@ const SignUp = () => {
               />
               パスワードを表示
             </label>
-            {errors.password && <p className="error">{errors.password.message}</p>}
+
+            {errors.password && (
+              <p className="error">{errors.password.message}</p>
+            )}
           </div>
 
-          {serverError && <p className="error">{serverError}</p>}
+          {serverError && (
+            <p className="error">{serverError}</p>
+          )}
 
           <button type="submit" disabled={loading}>
             {loading ? "登録中…" : "登録する"}
@@ -213,7 +265,7 @@ const SignUp = () => {
           font-size: 13px;
           margin-top: 5px;
         }
-          
+
         .hint {
           font-size: 12px;
           color: #666;
