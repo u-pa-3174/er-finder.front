@@ -187,7 +187,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           {isLoggedIn && hasHospital && (
             <li>
               <Link
-                href={`/hospitals/${currentUser.hospital_id}/edit`}
+                href={`/hospitals/${currentUser.hospital_id}/index`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 自分の病院
