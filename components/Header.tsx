@@ -78,7 +78,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           <span>サービス紹介</span>
         </button>
 
-        {/* 更新 */}
+        
         {onRefresh && (
           <button className="button" onClick={onRefresh}>
             <IoRefreshOutline style={{ fontSize: "60px", color: "blue" }} />
@@ -86,7 +86,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
-        {/* 病院関係者 */}
+      
         {isLoggedIn && hasHospital && (
           <button
             className="button"
@@ -99,7 +99,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
-        {/* 一般ユーザー */}
+        
         {isLoggedIn && !hasHospital && (
           <button
             className="button"
@@ -110,11 +110,11 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
-        {/* ホーム */}
+        
         {!isHomePage && (
           <button className="button" onClick={() => router.push("/home")}>
             <IoHomeOutline style={{ fontSize: "60px", color: "blue" }} />
-            <span>ホーム</span>
+            <span>病院一覧</span>
           </button>
         )}
 
