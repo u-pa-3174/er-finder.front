@@ -51,12 +51,14 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             <Image
               src="/サービスロゴ.jpg"
               alt="er-finder ロゴ"
-              width={170}
-              height={40}
+              fill
+              sizes="170px"
+              style={{ objectFit: "contain" }}
               priority
             />
           </Link>
         </div>
+
         <div className="sub-title">イーアール・ファインダー</div>
       </div>
 
@@ -78,7 +80,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           <span>サービス紹介</span>
         </button>
 
-        
         {onRefresh && (
           <button className="button" onClick={onRefresh}>
             <IoRefreshOutline style={{ fontSize: "60px", color: "blue" }} />
@@ -86,7 +87,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
-      
         {isLoggedIn && hasHospital && (
           <button
             className="button"
@@ -99,7 +99,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
-        
         {isLoggedIn && !hasHospital && (
           <button
             className="button"
@@ -110,7 +109,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           </button>
         )}
 
-        
         {!isHomePage && (
           <button className="button" onClick={() => router.push("/home")}>
             <IoHomeOutline style={{ fontSize: "60px", color: "blue" }} />
@@ -287,6 +285,9 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
         }
 
         .logo {
+          position: relative;
+          width: 170px;
+          height: 40px;
           margin-bottom: 0.5px;
         }
 
@@ -297,6 +298,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           color: white;
           width: 165px;
           margin-left: 3px;
+          white-space: nowrap;
         }
 
         .service-description {
@@ -376,6 +378,16 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
 
           .title-section {
             margin-left: 8px;
+          }
+
+          .logo {
+            width: 130px;
+            height: 32px;
+          }
+
+          .sub-title {
+            width: 125px;
+            font-size: 10px;
           }
 
           .service-description {
@@ -495,6 +507,18 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             color: #999;
             text-align: center;
             padding: 16px 0;
+          }
+        }
+
+        @media (max-width: 380px) {
+          .logo {
+            width: 120px;
+            height: 30px;
+          }
+
+          .sub-title {
+            width: 115px;
+            font-size: 9px;
           }
         }
       `}</style>
