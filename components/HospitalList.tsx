@@ -1,10 +1,7 @@
+
 import { useRef } from 'react';
-import Link from 'next/link';
-import { LuMapPinned } from "react-icons/lu";
-import { FaPhone } from "react-icons/fa6";
-import { LuMessageSquareText } from "react-icons/lu";
-import { FaStar } from "react-icons/fa";
-import { FaAmbulance } from "react-icons/fa";
+import { LuMapPinned, LuMessageSquareText } from "react-icons/lu";
+import { FaPhone, FaStar, FaAmbulance } from "react-icons/fa";
 import Image from "next/image";
 
 interface Hospital {
@@ -137,7 +134,7 @@ const HospitalList: React.FC<Props> = ({
                 <Image
                   src={hospital.image_url}
                   alt={`${hospital.name}の画像`}
-                  width={240}
+                  width={227}
                   height={170}
                   className="hospital-image"
                 />
@@ -194,7 +191,9 @@ const HospitalList: React.FC<Props> = ({
                     }}
                   />
                   <div className="message-block">
-                    <p className="message-title">病院からのメッセージ</p>
+                    <p className="message-title">
+                      病院からのメッセージ
+                    </p>
                     <p className="message">
                       {hospital.message}
                     </p>
@@ -266,6 +265,7 @@ const HospitalList: React.FC<Props> = ({
         .hospital-box {
           border: 2px solid #ccc;
           flex: 1;
+          min-width: 0;
           background-color: #ffffff;
         }
 
@@ -307,17 +307,22 @@ const HospitalList: React.FC<Props> = ({
         .hospital-item {
           margin-left: 20px;
           margin-right: 20px;
+          min-width: 0;
         }
 
         .hospital-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
+          gap: 12px;
+          min-width: 0;
           margin-top: 25px;
         }
 
         .hospital-header h3 {
           margin-left: 6px;
+          min-width: 0;
+          overflow-wrap: anywhere;
         }
 
         .hospital-info-group {
@@ -325,6 +330,7 @@ const HospitalList: React.FC<Props> = ({
           gap: 30px;
           align-items: flex-start;
           margin-top: 8px;
+          min-width: 0;
         }
 
         .hospital-info-group.no-image {
@@ -335,14 +341,18 @@ const HospitalList: React.FC<Props> = ({
         .hospital-image {
           width: 227px;
           height: 170px;
+          max-width: 100%;
           object-fit: cover;
           border: 1px solid #ccc;
+          flex-shrink: 0;
         }
 
         .hospital-details {
           display: flex;
           flex-direction: column;
           gap: 6px;
+          min-width: 0;
+          flex: 1;
         }
 
         p {
@@ -356,6 +366,8 @@ const HospitalList: React.FC<Props> = ({
           align-items: flex-start;
           gap: 8px;
           font-weight: 400;
+          min-width: 0;
+          overflow-wrap: anywhere;
         }
 
         .info span {
@@ -363,13 +375,29 @@ const HospitalList: React.FC<Props> = ({
           font-weight: 600;
         }
 
+        .icon {
+          margin-top: 5px;
+          flex-shrink: 0;
+        }
+
+        .phone-icon {
+          margin-top: 4px;
+          margin-left: 3px;
+          flex-shrink: 0;
+        }
+
         .message-block {
           display: flex;
           flex-direction: column;
+          min-width: 0;
         }
 
         .message-title {
           font-weight: 600;
+        }
+
+        .message {
+          overflow-wrap: anywhere;
         }
 
         .updated-at {
@@ -377,6 +405,7 @@ const HospitalList: React.FC<Props> = ({
           font-size: 11px;
           color: #888;
           margin: 8px 0 0;
+          overflow-wrap: anywhere;
         }
 
         .border {
@@ -388,11 +417,14 @@ const HospitalList: React.FC<Props> = ({
         .favorite-btn {
           all: unset;
           cursor: pointer;
-          display: inline-block;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
         }
 
         .star {
-          font-size: 100px;
+          font-size: 35px;
           transition: transform 0.2s ease;
         }
 
@@ -404,6 +436,7 @@ const HospitalList: React.FC<Props> = ({
           display: flex;
           justify-content: center;
           align-items: center;
+          flex-wrap: wrap;
           gap: 6px;
           margin: 20px 0 30px 0;
         }
@@ -425,27 +458,81 @@ const HospitalList: React.FC<Props> = ({
           font-weight: bold;
         }
 
+        .pagination button:disabled {
+          cursor: not-allowed;
+          opacity: 0.5;
+        }
+
         .dots {
           padding: 0 6px;
         }
 
+        /* タブレット */
         @media (max-width: 768px) {
-
           .title-content {
-            margin-left: 12px;
+            margin-left: 16px;
+          }
+
+          .hospital-item {
+            margin-left: 16px;
+            margin-right: 16px;
+          }
+
+          .hospital-info-group {
+            gap: 18px;
+          }
+
+          .hospital-image {
+            width: 190px;
+            height: 145px;
+          }
+
+          .divider {
+            margin: 16px 16px 0;
+          }
+
+          .pagination button {
+            padding: 4px 8px;
+            font-size: 13px;
+          }
+        }
+
+        /* スマートフォン */
+        @media (max-width: 600px) {
+          .title-content {
+            margin-left: 14px;
+            margin-top: 16px;
           }
 
           .list-title {
             font-size: 20px;
           }
 
+          .list-count {
+            margin-top: 24px;
+            margin-bottom: 18px;
+            font-size: 14px;
+          }
+
           .divider {
-            margin: 12px;
+            margin: 14px 12px 0;
           }
 
           .hospital-item {
             margin-left: 12px;
             margin-right: 12px;
+          }
+
+          .hospital-header {
+            margin-top: 20px;
+          }
+
+          .hospital-header h3 {
+            font-size: 17px;
+          }
+
+          .star {
+            font-size: 28px;
           }
 
           .hospital-info-group {
@@ -458,21 +545,74 @@ const HospitalList: React.FC<Props> = ({
           }
 
           .hospital-image {
-            width: 200px;
-            height: 150px;
-            object-fit: cover;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
           }
 
-          .star {
-            font-size: 40px;
+          .hospital-details {
+            width: 100%;
+          }
+
+          p {
+            font-size: 14px;
+          }
+
+          .info {
+            gap: 6px;
+          }
+
+          .updated-at {
+            font-size: 10px;
+            margin-top: 10px;
+          }
+
+          .border {
+            margin-top: 20px;
+          }
+
+          .pagination {
+            gap: 4px;
+            margin: 18px 8px 24px;
           }
 
           .pagination button {
-            padding: 4px 8px;
-            font-size: 13px;
+            padding: 5px 8px;
+            font-size: 12px;
           }
         }
 
+        /* 小型スマートフォン */
+        @media (max-width: 380px) {
+          .list-title {
+            font-size: 18px;
+          }
+
+          .hospital-header h3 {
+            font-size: 15px;
+          }
+
+          .star {
+            font-size: 25px;
+          }
+
+          .info {
+            font-size: 13px;
+          }
+
+          .updated-at {
+            font-size: 9px;
+          }
+
+          .pagination {
+            gap: 3px;
+          }
+
+          .pagination button {
+            padding: 4px 6px;
+            font-size: 11px;
+          }
+        }
       `}</style>
 
     </div>
