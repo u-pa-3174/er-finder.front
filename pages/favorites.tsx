@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from 'react';
@@ -43,6 +44,7 @@ const Favorites: React.FC = () => {
   return (
     <>
       <Header onRefresh={handleRefresh} />
+
       <main className="page">
         <div className="content">
           <FavoriteList
@@ -51,18 +53,49 @@ const Favorites: React.FC = () => {
           />
         </div>
       </main>
+
       <Footer />
 
       <style jsx>{`
         .page {
           padding-top: 30px;
+          padding-bottom: 30px;
           background-color: #cdcdce7c;
           min-height: 100vh;
         }
+
         .content {
-          padding: 0px 125px;
+          padding: 0 125px;
           max-width: 900px;
           margin: 0 auto;
+          box-sizing: border-box;
+          width: 100%;
+        }
+
+        /* タブレット */
+        @media (max-width: 900px) {
+          .content {
+            padding: 0 40px;
+          }
+        }
+
+        /* スマートフォン */
+        @media (max-width: 600px) {
+          .page {
+            padding-top: 20px;
+            padding-bottom: 20px;
+          }
+
+          .content {
+            padding: 0 12px;
+          }
+        }
+
+        /* 小型スマートフォン */
+        @media (max-width: 380px) {
+          .content {
+            padding: 0 8px;
+          }
         }
       `}</style>
     </>
