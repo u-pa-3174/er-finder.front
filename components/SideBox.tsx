@@ -56,7 +56,7 @@ const SideBox: React.FC<Props> = ({
 
               <p className="info-text">
                 新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
-                登録は<Link href="https://er-finder-front.vercel.app/SignUp">こちら</Link>
+                登録は<Link href="/signup">こちら</Link>
               </p>
             </div>
 
@@ -74,7 +74,7 @@ const SideBox: React.FC<Props> = ({
 
               <p className="info-text">
                 受け入れ情報の掲載を希望される病院様は
-                <Link href="https://er-finder-front.vercel.app/AdminRegister">こちら</Link>
+                <Link href="/hospital-apply">こちら</Link>
               </p>
             </div>
           </>
@@ -101,7 +101,7 @@ const SideBox: React.FC<Props> = ({
 
               <p className="info-text-mobile">
                 新規登録・ログインすると、病院のお気に入り登録・登録した病院の受け入れ情報変更の通知を受け取れます。
-                登録は<Link href="https://er-finder-front.vercel.app/SignUp">こちら</Link>
+                登録は<Link href="/signup">こちら</Link>
               </p>
             </div>
 
@@ -112,7 +112,7 @@ const SideBox: React.FC<Props> = ({
 
               <p className="info-text-mobile">
                 受け入れ情報の掲載を希望される病院様は
-                <Link href="https://er-finder-front.vercel.app/AdminRegister">こちら</Link>
+                <Link href="/hospital-apply">こちら</Link>
               </p>
             </div>
           </>
@@ -222,7 +222,7 @@ const SideBox: React.FC<Props> = ({
         .info-text {
           font-size: 13px;
           line-height: 1.6;
-          margin: 13px 10px;
+          margin: 13px 20px;
           color: #666;
         }
 
