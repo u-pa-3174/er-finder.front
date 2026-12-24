@@ -158,8 +158,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
           <IoCloseOutline size={26} />
         </button>
 
-        <ul className="menu-list">
-          {/* サービス紹介 */}
+        <ul className="menu-list">       
           <li>
             <Link
               href="/about"
@@ -169,7 +168,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             </Link>
           </li>
 
-          {/* 更新 */}
           {onRefresh && (
             <li
               onClick={() => {
@@ -180,8 +178,7 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
               更新
             </li>
           )}
-
-          {/* 病院関係者 */}
+          
           {isLoggedIn && hasHospital && (
             <li>
               <Link
@@ -193,7 +190,6 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             </li>
           )}
 
-          {/* 一般ユーザー */}
           {isLoggedIn && !hasHospital && (
             <li>
               <Link
@@ -205,19 +201,17 @@ const Header = ({ onRefresh, notifications = [] }: Props) => {
             </li>
           )}
 
-          {/* ホーム */}
           {!isHomePage && (
             <li>
               <Link
                 href="/home"
                 onClick={() => setIsMenuOpen(false)}
               >
-                ホーム
+                病院一覧
               </Link>
             </li>
           )}
 
-          {/* ログイン・ログアウト */}
           {!isLoggedIn ? (
             <li>
               <Link
